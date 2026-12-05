@@ -219,6 +219,11 @@ textarea, input[type=text], select { font: 1rem var(--body); padding: 8px 10px; 
 .qq .opts button.wrong { background: var(--peach); }
 .qq .fb { font-size: .95rem; min-height: 1.4em; color: var(--ink-soft); }
 .score { font-family: var(--display); font-size: 1.2rem; }
+.drill { display: grid; gap: 14px; }
+.drill-bar .chip.on { background: var(--violet); color: #fff; }
+.drill-bar .chip:disabled { opacity: .45; cursor: default; }
+.drill-stat { margin: 0; }
+.qq .qn { font-family: var(--mono); font-size: .78rem; color: var(--ink-soft); margin-right: 4px; }
 
 /* Story strip */
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(140px, 1fr); gap: 10px; counter-reset: panel; padding: 14px 4px 4px; }
@@ -395,7 +400,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <div><b>Test lens</b>The facts questions are built from: names, dates, numbers and places.</div>
     <div><b>Handbook vs today</b>Where the 2013 handbook is now out of date. The test is set from the handbook, so learn its version.</div>
   </div>
-  <p>Every floor ends with a cheat card and practice questions in the test's formats: one answer from four, true or false, "which TWO" and "which statement is correct".</p>
+  <p>Every floor ends with a cheat card and practice questions in the test's formats: one answer from four, true or false, "which TWO" and "which statement is correct". A quick check of five or six questions comes first, then a practice bank of 20 to 35 more: 300 in all.</p>
 </section>
 <section class="sketch">
   <h3>Official sources</h3>
@@ -526,6 +531,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>Crown dependencies</dt><dd>Channel Islands, Isle of Man. Not in the UK.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f1-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 20 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f1-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#home">‹ The building</a><a href="#f2">Floor 2: Early Britain ›</a></nav>
 </section>
@@ -671,6 +677,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>1066</dt><dd>Battle of Hastings; William the Conqueror.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f2-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 25 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f2-drill"></div></section>
 </div>
 <div class="sketch"><h3>Try it: put the sites in their age</h3><div id="f2-sites"></div></div>
 <nav class="floor-nav"><a href="#f1">‹ Floor 1</a><a href="#f3">Floor 3: The Middle Ages ›</a></nav>
@@ -811,6 +818,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>Chaucer</dt><dd>The Canterbury Tales; Caxton printed it.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f3-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 25 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f3-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f2">‹ Floor 2</a><a href="#f4">Floor 4: Tudors and Stuarts ›</a></nav>
 </section>
@@ -1001,6 +1009,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>1688–1689</dt><dd>Glorious Revolution; Bill of Rights.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f4-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 35 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f4-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f3">‹ Floor 3</a><a href="#f5">Floor 5: A global power ›</a></nav>
 </section>
@@ -1190,6 +1199,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>1918 / 1928</dt><dd>Women vote at 30 / at 21.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f5-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 30 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f5-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f4">‹ Floor 4</a><a href="#f6">Floor 6: The 20th century ›</a></nav>
 </section>
@@ -1374,6 +1384,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>2010</dt><dd>Coalition; David Cameron.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f6-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 30 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f6-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f5">‹ Floor 5</a><a href="#f7">Floor 7: Modern society ›</a></nav>
 </section>
@@ -1557,6 +1568,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>Ages</dt><dd>18 alcohol and betting.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f7-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 35 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f7-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f6">‹ Floor 6</a><a href="#f8">Floor 8: Arts and culture ›</a></nav>
 </section>
@@ -1705,6 +1717,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>Nobel</dt><dd>Golding, Heaney, Pinter.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f8-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 35 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f8-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f7">‹ Floor 7</a><a href="#f9">Floor 9: Government and democracy ›</a></nav>
 </section>
@@ -1879,6 +1892,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>UN</dt><dd>UK: permanent Security Council member.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f9-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 30 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f9-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f8">‹ Floor 8</a><a href="#f10">Floor 10: The law and your role ›</a></nav>
 </section>
@@ -2004,6 +2018,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <dt>Driving</dt><dd>17; licence to 70; MOT after 3 years.</dd>
   </dl></section>
   <section class="sketch"><h3>Check yourself</h3><div class="quiz" id="f10-quiz"></div></section>
+  <section class="sketch"><h3>Practice bank <span class="small">· 35 more questions</span></h3><p class="small">More questions in the test's four formats, written for this guide and checked against the handbook. Work through a set of ten, shuffle a random ten, or retry the ones you got wrong. Nothing is saved.</p><div class="drill" id="f10-drill"></div></section>
 </div>
 <nav class="floor-nav"><a href="#f9">‹ Floor 9</a><a href="#kit">Basement: Revision kit ›</a></nav>
 </section>
@@ -2912,6 +2927,414 @@ const H = (() => {
   jump.addEventListener("change", () => { location.hash = jump.value; });
   window.addEventListener("hashchange", route);
   route();
+})();
+</script>
+<script>
+/* ---------- Practice bank: 300 original questions, 20–35 per floor, checked against the 3rd edition handbook ---------- */
+(() => {
+  const T = ["True", "False"];
+  const B = {};
+  /* Rows: [question, options, answer index (or [i, j] for "which TWO"), why]. T = true/false. */
+  B.f1 = [
+    ["How long do you have to complete the Life in the UK test?", ["45 minutes", "30 minutes", "60 minutes", "90 minutes"], 0, "24 questions in 45 minutes: just under two minutes a question."],
+    ["The Life in the UK test has 30 questions.", T, 1, "False. It has 24 questions, and you need 18 right to pass."],
+    ["How much does each attempt at the test cost?", ["£50", "£25", "£100", "£150"], 0, "£50, paid when you book. If you fail, you pay again to retake it."],
+    ["You find out whether you've passed before you leave the test centre.", T, 0, "True. You get your result at the centre on the day."],
+    ["A pass in the Life in the UK test expires after two years.", T, 1, "False. A pass doesn't expire, so one pass covers settlement and, later, citizenship."],
+    ["Which TWO groups don't need to take the Life in the UK test?", ["People under 18", "People aged 65 or over", "People who have lived in the UK for ten years", "People with a degree from a UK university"], [0, 1], "Under-18s, people aged 65 or over, and people with a long-term physical or mental condition are exempt."],
+    ["Which of these is NOT one of the five fundamental principles of British life?", ["Freedom of speech", "Democracy", "The rule of law", "Participation in community life"], 0, "Freedom of speech is one of the freedoms. The five principles: democracy, the rule of law, individual liberty, tolerance, and participation in community life."],
+    ["Democracy is one of the fundamental principles of British life.", T, 0, "True. The others are the rule of law, individual liberty, tolerance of different faiths and beliefs, and participation in community life."],
+    ["Which of these is a responsibility, rather than a freedom, of people living in the UK?", ["Look after the area you live in and the environment", "Freedom of belief and religion", "A right to a fair trial", "Freedom from unfair discrimination"], 0, "Looking after your area and the environment is a responsibility. The other three are freedoms."],
+    ["Which TWO are freedoms that everyone in the UK has?", ["A right to a fair trial", "A right to join in the election of a government", "A right to free housing", "A right to a job in the public sector"], [0, 1], "The freedoms: belief and religion, speech, freedom from unfair discrimination, a fair trial, and joining in the election of a government."],
+    ["'Treat others with fairness' appears in the handbook as which of these?", ["A responsibility", "A fundamental principle", "A freedom", "Part of the citizenship oath"], 0, "It's on the list of responsibilities, with obeying the law, respecting others' rights, looking after your family and looking after your area."],
+    ["What does 'tolerance of those with different faiths and beliefs' mean?", ["Accepting people whose beliefs differ from your own", "Everyone following the same religion", "Keeping your beliefs completely private", "Only allowing religions that were in the UK before 1900"], 0, "Tolerance means accepting difference, not sharing the same beliefs."],
+    ["In the citizenship pledge, new citizens promise to…", ["observe the UK's laws faithfully and fulfil their duties as citizens", "vote in every general election", "join a political party", "serve in the armed forces if asked"], 0, "The pledge: loyalty to the UK, respect for its rights and freedoms, upholding its democratic values, observing its laws faithfully and fulfilling your duties as a citizen."],
+    ["Besides passing the Life in the UK test, what must most people show to settle or become a citizen?", ["That they can speak and read English", "That they own a home in the UK", "That they have a UK driving licence", "That they have voted in a local election"], 0, "The knowledge requirement has two parts: English language and knowledge of life in the UK."],
+    ["According to the handbook, becoming a permanent resident or citizen means accepting what?", ["The responsibilities as well as the benefits", "Giving up any other nationality", "Living in the same town for five years", "Joining a local community group"], 0, "Applying is a major decision: you accept the responsibilities as well as the benefits, and take part in British life."],
+    ["Which of these is a British overseas territory?", ["St Helena", "The Isle of Man", "Jersey", "Anglesey"], 0, "St Helena and the Falkland Islands are overseas territories. The Isle of Man and Jersey are Crown dependencies; Anglesey is part of Wales."],
+    ["Which TWO are Crown dependencies?", ["The Channel Islands", "The Isle of Man", "The Falkland Islands", "The Isle of Wight"], [0, 1], "The Channel Islands and the Isle of Man have their own governments and aren't part of the UK. The Isle of Wight is part of England."],
+    ["Where does the Parliament that governs the UK sit?", ["Westminster", "Edinburgh", "Cardiff", "Belfast"], 0, "The UK Parliament sits at Westminster. Scotland, Wales and Northern Ireland also have devolved parliaments or assemblies."],
+    ["Which statement is correct?", ["The UK is Great Britain plus Northern Ireland", "Great Britain is England, Scotland, Wales and Northern Ireland"], 0, "Great Britain is England, Scotland and Wales. Adding Northern Ireland makes the United Kingdom."],
+    ["What do new citizens receive at the end of a citizenship ceremony?", ["A certificate of citizenship", "A British passport", "A National Insurance number", "A driving licence"], 0, "After the oath or affirmation and the pledge, new citizens are given their certificate. A passport is applied for separately."]
+  ];
+
+  B.f2 = [
+    ["Who led an invasion of Britain in 55 BC that failed?", ["Julius Caesar", "Emperor Claudius", "Emperor Hadrian", "William of Normandy"], 0, "Caesar's attempt in 55 BC failed. Claudius succeeded in AD 43."],
+    ["Where did Britain's first farmers probably come from?", ["South-east Europe", "Scandinavia", "North Africa", "Ireland"], 0, "Farmers arrived about 6,000 years ago, probably from south-east Europe."],
+    ["Which TWO are Stone Age sites?", ["Stonehenge", "Skara Brae", "Maiden Castle", "Hadrian's Wall"], [0, 1], "Stonehenge (Wiltshire) and Skara Brae (Orkney) are Stone Age. Maiden Castle is an Iron Age hill fort; Hadrian's Wall is Roman."],
+    ["What were round barrows?", ["Bronze Age burial mounds", "Iron Age hill forts", "Roman roads", "Anglo-Saxon farms"], 0, "Bronze Age people buried their dead in round barrows."],
+    ["About when did the Bronze Age begin in Britain?", ["About 4,000 years ago", "About 10,000 years ago", "About 2,000 years ago", "In AD 43"], 0, "About 4,000 years ago people learned to make bronze."],
+    ["What kind of homes did Bronze Age people live in?", ["Roundhouses", "Castles", "Hill forts", "Stone terraces"], 0, "Roundhouses. Hill forts came later, in the Iron Age."],
+    ["Iron Age people spoke a language from which family?", ["Celtic", "Germanic", "Latin", "Norse"], 0, "A Celtic language. Related languages are still spoken in parts of Wales, Scotland and Ireland."],
+    ["Which TWO are Roman forts on Hadrian's Wall?", ["Housesteads", "Vindolanda", "Maiden Castle", "Sutton Hoo"], [0, 1], "Parts of the wall, including these forts, can still be seen. Maiden Castle is an Iron Age hill fort; Sutton Hoo an Anglo-Saxon burial site."],
+    ["Who were the Picts?", ["Ancestors of the Scottish people", "Roman soldiers", "Viking settlers", "Norman knights"], 0, "Hadrian's Wall was built to keep the Picts out."],
+    ["Which TWO did the Romans bring to Britain?", ["Roads and public buildings", "A structure of law", "The English language", "The first castles"], [0, 1], "The Romans built roads and public buildings, created a structure of law, and brought new plants and animals."],
+    ["When did the first Christian communities appear in Britain?", ["In the 3rd and 4th centuries AD", "Before the Romans arrived", "After 1066", "In the 9th century, under Alfred"], 0, "They appeared during Roman rule, in the 3rd and 4th centuries AD."],
+    ["Who invaded Britain after the Romans left?", ["The Jutes, Angles and Saxons", "The Vikings and Normans", "The Picts and Celts", "The Dutch and the French"], 0, "Tribes from northern Europe: the Jutes, the Angles and the Saxons."],
+    ["The languages of the Anglo-Saxons are the basis of which modern language?", ["English", "Welsh", "Scottish Gaelic", "French"], 0, "Their languages are the basis of modern English."],
+    ["By about what year were Anglo-Saxon kingdoms established in Britain?", ["AD 600", "AD 43", "AD 410", "AD 1066"], 0, "By about AD 600, mainly in what is now England."],
+    ["Much of what is now Wales and Scotland stayed free of Anglo-Saxon rule.", T, 0, "True. The Anglo-Saxon kingdoms were mainly in what is now England."],
+    ["Who spread Christianity in the north of Britain?", ["Missionaries from Ireland", "Missionaries from Rome", "Viking settlers", "Norman bishops"], 0, "Missionaries from Ireland went north; those from Rome, led by St Augustine, went south."],
+    ["St Patrick became the patron saint of which country?", ["Ireland", "Scotland", "Wales", "England"], 0, "St Patrick was a missionary to Ireland."],
+    ["Which TWO town names come from Viking languages?", ["Grimsby", "Scunthorpe", "Canterbury", "Cardiff"], [0, 1], "Many place names in the Danelaw, such as Grimsby and Scunthorpe, come from the Viking languages."],
+    ["Who was the first Danish king of England?", ["Cnut (Canute)", "Harold", "Alfred the Great", "Kenneth MacAlpin"], 0, "For a short time England had Danish kings. Cnut was the first."],
+    ["Facing Viking attacks, people in the north united under which king?", ["Kenneth MacAlpin", "Alfred the Great", "Cnut", "Robert the Bruce"], 0, "Around this time the term Scotland began to be used."],
+    ["The Vikings only raided Britain and never settled there.", T, 1, "False. They formed communities in the east of England and in Scotland, and many stayed in the Danelaw."],
+    ["Which king of England was killed at the Battle of Hastings?", ["Harold", "Alfred", "John", "Richard III"], 0, "Harold, the Saxon king, was killed. William of Normandy became king."],
+    ["Under the Norman system of feudalism, what did the king give his lords in return for help in war?", ["Land", "Money", "Titles in the Church", "Seats in Parliament"], 0, "Lords had to send men to serve in the army. Most peasants were serfs who worked their lord's land and couldn't leave."],
+    ["Which statement is correct?", ["The Normans conquered Wales at first, but the Welsh gradually won territory back", "The Normans conquered both Wales and Scotland completely"], 0, "The Normans didn't conquer Scotland, and the Welsh gradually won back territory."],
+    ["Which language did England's new rulers speak after 1066?", ["Norman French", "Latin", "Old Norse", "Gaelic"], 0, "Norman French influenced the development of English as we know it."]
+  ];
+
+  B.f3 = [
+    ["What does 'Magna Carta' mean?", ["The Great Charter", "The Great Council", "The King's Law", "The Book of Lords"], 0, "Magna Carta (1215) means the Great Charter."],
+    ["Who forced King John to agree to Magna Carta?", ["His noblemen", "The Pope", "The House of Commons", "The King of France"], 0, "In 1215 his noblemen forced him to agree to their demands."],
+    ["Magna Carta restricted the king's power to collect taxes or to make or change laws.", T, 0, "True. Afterwards the king had to involve his noblemen in decisions."],
+    ["In medieval England, who sat in the House of Lords?", ["The nobility, great landowners and bishops", "Knights and wealthy townspeople", "Every man who owned land", "Judges and sheriffs"], 0, "Knights and wealthy people from towns and cities were elected to the Commons."],
+    ["What were the three Estates of the medieval Scottish Parliament?", ["The lords, the commons and the clergy", "The king, the queen and the lords", "The Highlands, the Lowlands and the Islands", "The judges, the sheriffs and the clergy"], 0, "Scotland's Parliament had three Houses, called Estates."],
+    ["How did judges in England develop 'common law'?", ["By following previous decisions (precedent) and tradition", "By copying Roman law", "By writing every law down in one code", "By asking the king to decide each case"], 0, "In Scotland, by contrast, laws were codified (written down)."],
+    ["Which statement is correct?", ["In Scotland, laws were codified (written down)", "In Scotland, laws were based only on precedent, as in England"], 0, "English judges built common law from precedent; Scottish law was codified."],
+    ["Which TWO castles were built in Wales to hold English power after 1284?", ["Conwy", "Caernarvon", "Edinburgh", "Windsor"], [0, 1], "Edward I built huge castles such as Conwy and Caernarvon after the Statute of Rhuddlan."],
+    ["What was 'the Pale'?", ["The area around Dublin ruled by the English", "A Welsh castle", "A Scottish army", "The border wall built by Hadrian"], 0, "By 1200 the English ruled an area of Ireland around Dublin known as the Pale."],
+    ["What were the Crusades?", ["Wars in which European Christians fought for control of the Holy Land", "Wars between England and Scotland", "Battles in the Wars of the Roses", "Viking raids on the English coast"], 0, "Many English knights took part in the Crusades."],
+    ["At Agincourt, Henry V's army was much larger than the French army.", T, 1, "False. Henry V's vastly outnumbered army defeated the French in 1415."],
+    ["By when had the English left France, at the end of the Hundred Years War?", ["The 1450s", "The 1350s", "The 1550s", "1415"], 0, "The English had left France by the 1450s."],
+    ["After the Black Death, which new class appeared, owning large areas of land?", ["The gentry", "The barons", "The serfs", "The clergy"], 0, "Labour was scarce, peasants demanded higher wages, and the gentry emerged."],
+    ["Which statement is correct?", ["After the Black Death there were labour shortages and peasants demanded higher wages", "After the Black Death there were too many workers and wages fell"], 0, "With a third of people dead, workers were scarce and could ask for more."],
+    ["What happened to the English-controlled area of Ireland after the Black Death?", ["It became smaller for a time", "It grew to cover the whole island", "It became independent", "It joined Scotland"], 0, "The plague killed many in the Pale, and the area shrank for a time."],
+    ["By 1400, which language was used in official documents and at the royal court in England?", ["English", "Norman French", "Latin", "Anglo-Saxon"], 0, "Norman French and Anglo-Saxon had merged into one English language."],
+    ["Who was the first person in England to print books using a printing press?", ["William Caxton", "Geoffrey Chaucer", "John Barbour", "Samuel Pepys"], 0, "The Canterbury Tales was one of the first books Caxton printed."],
+    ["Who wrote The Bruce, a poem about the Battle of Bannockburn?", ["John Barbour", "Robert Burns", "Geoffrey Chaucer", "Sir Walter Scott"], 0, "Barbour wrote in the Scots language."],
+    ["What is The Canterbury Tales about?", ["Pilgrims travelling to Canterbury who tell each other stories", "The building of Canterbury Cathedral", "St Augustine's mission to England", "The Battle of Hastings"], 0, "Chaucer wrote it in English in the years leading up to 1400."],
+    ["Which TWO languages were spoken in medieval Scotland as well as English?", ["Gaelic", "Scots", "Welsh", "Norman French"], [0, 1], "Many people spoke Gaelic, and the Scots language also developed."],
+    ["Which building is a famous example of medieval stained glass?", ["York Minster", "St Paul's Cathedral", "The Banqueting House", "The Tower of London"], 0, "Stained-glass windows told Bible stories. St Paul's was rebuilt after the Great Fire of 1666."],
+    ["Which TWO medieval castles are still in use today?", ["Windsor", "Edinburgh", "Maiden Castle", "Skara Brae"], [0, 1], "Many castles are ruins, but Windsor and Edinburgh are still in use. Maiden Castle is an Iron Age hill fort; Skara Brae a Stone Age village."],
+    ["In the Middle Ages, which product became a very important English export?", ["Wool", "Coal", "Tea", "Steel"], 0, "English wool was a major export."],
+    ["Which pairing of medieval immigrants and their skills is correct?", ["Canal builders from Holland", "Glass makers from Germany", "Engineers from France", "Weavers from Italy"], 0, "Weavers came from France, engineers from Germany, glass makers from Italy and canal builders from Holland."],
+    ["Whose daughter did Henry VII marry, uniting the houses of Lancaster and York?", ["Edward IV's", "Richard III's", "Henry V's", "Henry VI's"], 0, "He married Elizabeth of York, Edward IV's daughter. Their symbol was the Tudor rose."]
+  ];
+
+  B.f4 = [
+    ["What did Henry VII do to the power of the nobles?", ["Reduced it", "Increased it", "Left it unchanged", "Abolished the House of Lords"], 0, "He strengthened central government, reduced the nobles' power and made the monarchy financially secure."],
+    ["Which of Henry VIII's wives was a German princess?", ["Anne of Cleves", "Catherine Parr", "Jane Seymour", "Catherine Howard"], 0, "Henry married Anne of Cleves for political reasons and divorced her soon after."],
+    ["Which of Henry VIII's wives was a Spanish princess?", ["Catherine of Aragon", "Anne Boleyn", "Anne of Cleves", "Catherine Parr"], 0, "Their only surviving child was Mary, later Mary I."],
+    ["Which TWO of Henry VIII's wives were executed?", ["Anne Boleyn", "Catherine Howard", "Jane Seymour", "Catherine Parr"], [0, 1], "Divorced, beheaded, died, divorced, beheaded, survived. Jane Seymour died after giving birth; Catherine Parr outlived him."],
+    ["In Henry VIII's new Church of England, who had the power to appoint bishops?", ["The king", "The Pope", "Parliament", "The Archbishop of York"], 0, "The king, not the Pope, appointed bishops and decided how people should worship."],
+    ["What was the Reformation?", ["A movement against the authority of the Pope", "A reform of the voting system", "A campaign to end the slave trade", "The rebuilding of London after the Great Fire"], 0, "Protestants formed their own churches and rejected the Pope's authority."],
+    ["Protestants read the Bible in Latin rather than in their own language.", T, 1, "False. Protestants read the Bible in their own language and didn't pray to saints or at shrines."],
+    ["Under Henry VIII, which law formally united Wales with England?", ["The Act for the Government of Wales", "The Statute of Rhuddlan", "The Act of Union 1707", "The Bill of Rights"], 0, "Welsh representatives then sat in the House of Commons. The Statute of Rhuddlan (1284) had annexed Wales to the English Crown."],
+    ["Which title did Henry VIII take for himself?", ["King of Ireland", "Lord Protector", "Emperor of Britain", "Duke of Normandy"], 0, "English laws were introduced in Ireland, though the Irish often resisted."],
+    ["How old was Edward VI when he died?", ["15", "9", "21", "30"], 0, "Strongly Protestant, he died at 15 after just over six years as king."],
+    ["Which statement about Elizabeth I is correct?", ["She re-established the Church of England but didn't ask about people's real beliefs", "She made Catholicism the official religion and persecuted Protestants"], 0, "Everyone had to attend church, but she balanced the different groups. It was Mary I who persecuted Protestants."],
+    ["What was the Spanish Armada?", ["A fleet sent by Spain to conquer England and restore Catholicism", "A Spanish army that invaded Scotland", "A trade treaty between England and Spain", "The ship Drake sailed around the world"], 0, "The English defeated it in 1588."],
+    ["In which year did the Scottish Parliament abolish the authority of the Pope in Scotland?", ["1560", "1588", "1603", "1707"], 0, "A Protestant Church of Scotland with an elected leadership was set up."],
+    ["Unlike the Church of England, the Protestant Church of Scotland was not a state church.", T, 0, "True. It had an elected leadership and wasn't a state church."],
+    ["How old was Mary Stuart when she became queen of Scotland?", ["A week old", "12 years old", "18 years old", "25 years old"], 0, "She was a week old when her father died."],
+    ["Where did Mary, Queen of Scots spend much of her childhood?", ["France", "Spain", "England", "The Netherlands"], 0, "She returned to Scotland and became the centre of a power struggle."],
+    ["For how long did Elizabeth I keep Mary, Queen of Scots a prisoner?", ["20 years", "5 years", "10 years", "30 years"], 0, "Mary was eventually executed, accused of plotting against Elizabeth."],
+    ["Who did Mary, Queen of Scots give her throne to?", ["Her Protestant son, James VI", "Elizabeth I", "Her cousin, Henry VIII", "The Scottish Parliament"], 0, "James VI later also became James I of England."],
+    ["Which TWO plays did William Shakespeare write?", ["Hamlet", "Macbeth", "The Mousetrap", "Paradise Lost"], [0, 1], "The Mousetrap is by Agatha Christie; Paradise Lost is a poem by John Milton."],
+    ["'To be or not to be' is a line from which Shakespeare play?", ["Hamlet", "Macbeth", "Romeo and Juliet", "Henry V"], 0, "Other famous lines: 'Once more unto the breach' (Henry V) and 'All the world's a stage' (As You Like It)."],
+    ["What is the King James Bible also known as?", ["The Authorised Version", "The Book of Common Prayer", "The Domesday Book", "The Great Charter"], 0, "A new English translation made in James I's reign, still used in many Protestant churches."],
+    ["What did James I and Charles I believe about their power?", ["That the king was appointed by God and needn't seek Parliament's approval", "That Parliament should choose the king", "That the Pope should approve every law", "That the people should elect the king"], 0, "This was the 'Divine Right of Kings'."],
+    ["Why did Charles I eventually have to recall Parliament?", ["Trouble in Scotland meant he needed money", "Plague had broken out in London", "France had declared war", "The Pope demanded it"], 0, "He tried to force a new prayer book on Presbyterian Scotland, a Scottish army formed, and he needed Parliament to raise money."],
+    ["In which year was Charles I executed?", ["1649", "1642", "1660", "1688"], 0, "Parliament won the Civil War, and England became a republic called the Commonwealth."],
+    ["What title was Oliver Cromwell given?", ["Lord Protector", "Prime Minister", "Lord Chancellor", "King of England"], 0, "He ruled as Lord Protector until his death in 1658."],
+    ["At which TWO battles did Cromwell defeat the Scottish army of Charles II?", ["Dunbar", "Worcester", "Naseby", "Culloden"], [0, 1], "Naseby (1645) was a Civil War defeat for Charles I; Culloden (1746) ended the last Jacobite rising."],
+    ["Why is Oliver Cromwell still a controversial figure in Ireland?", ["Because of the violence of his campaign there", "Because he made Ireland a republic", "Because he banned the Irish language", "Because he gave land to the Catholic Church"], 0, "He established the English Parliament's authority in Ireland with great violence."],
+    ["Who became Lord Protector after Oliver Cromwell died?", ["His son, Richard", "Charles II", "General Monck", "William of Orange"], 0, "Richard couldn't control the army or the government, and in 1660 Parliament invited Charles II back."],
+    ["Who kept a diary describing the Great Fire of London?", ["Samuel Pepys", "Sir Christopher Wren", "Isaac Newton", "John Milton"], 0, "His diary was later published and is still read today."],
+    ["Which early member of the Royal Society predicted the return of a comet?", ["Sir Edmund Halley", "Sir Isaac Newton", "Sir Christopher Wren", "Samuel Pepys"], 0, "The comet is now called Halley's Comet."],
+    ["What does 'habeas corpus' mean in Latin?", ["You must present the person in court", "Let the buyer beware", "For the public good", "The king can do no wrong"], 0, "The 1679 Habeas Corpus Act guaranteed that no one could be held prisoner unlawfully."],
+    ["After the Bill of Rights (1689), how often did a new Parliament have to be elected at first?", ["At least every three years", "At least every seven years", "At least every five years", "Every year"], 0, "Later this became seven years, and now it's five."],
+    ["Which TWO political groups emerged after the Glorious Revolution?", ["The Whigs", "The Tories", "The Chartists", "The Jacobites"], [0, 1], "This was the beginning of party politics. The Conservative Party is still sometimes called the Tories."],
+    ["From which year could newspapers be published without a government licence?", ["1695", "1689", "1707", "1660"], 0, "A free press began in 1695."],
+    ["When did Jewish people settle in London for the first time since the Middle Ages?", ["1656", "1066", "1588", "1745"], 0, "During the Commonwealth period, in 1656."]
+  ];
+
+  B.f5 = [
+    ["Which TWO did Scotland keep after the Act of Union in 1707?", ["Its own legal system", "Its own education system", "Its own Parliament", "Its own monarch"], [0, 1], "Scotland also kept its Presbyterian Church, but it was no longer an independent country."],
+    ["Why did Parliament choose George I to be king in 1714?", ["He was Queen Anne's nearest Protestant relative", "He was Queen Anne's eldest son", "He had won the Battle of Culloden", "He was elected by the House of Commons"], 0, "Anne died with no surviving children; George was a Protestant German relative."],
+    ["Why did George I rely heavily on his ministers?", ["He didn't speak very good English", "He was too young to rule", "He lived in France", "Parliament banned him from meetings"], 0, "This helped the role of Prime Minister develop."],
+    ["Bonnie Prince Charlie was the grandson of which king?", ["James II", "Charles II", "George I", "William III"], 0, "Charles Edward Stuart, James II's grandson, led the 1745 Jacobite rising."],
+    ["In which year were the Jacobites defeated at the Battle of Culloden?", ["1746", "1715", "1707", "1688"], 0, "Culloden ended the last Jacobite rising."],
+    ["What were the Highland Clearances?", ["Landlords destroying small farms (crofts) to make way for sheep and cattle", "Clearing forests to build ships", "Removing Catholic churches from the Highlands", "Moving soldiers out of Scotland"], 0, "Many Scots emigrated to North America."],
+    ["Which statement is correct?", ["Adam Smith developed ideas about economics; David Hume about human nature", "Adam Smith developed ideas about human nature; David Hume about economics"], 0, "Both were Scottish thinkers of the Enlightenment."],
+    ["Which principle was central to the Enlightenment?", ["Everyone should have the right to their own political and religious beliefs", "The king is appointed by God", "Only landowners should vote", "The state should choose people's religion"], 0, "It's still an important principle in the UK today."],
+    ["What did Richard Arkwright originally train as?", ["A barber", "A doctor", "A sailor", "A teacher"], 0, "He made wigs, moved into textiles, and became known for running very efficient factories."],
+    ["Captain James Cook mapped the coast of which country?", ["Australia", "Canada", "India", "South Africa"], 0, "A few colonies were then established there."],
+    ["Which TWO things is Sake Dean Mahomet known for?", ["Opening the Hindoostane Coffee House in London", "Introducing 'shampooing' (Indian head massage) to Britain", "Founding the East India Company", "Building the first canal"], [0, 1], "Born in Bengal in 1759, he opened Britain's first curry house in 1810."],
+    ["What did the Emancipation Act of 1833 do?", ["Abolished slavery throughout the British Empire", "Banned trading slaves in British ships", "Gave the vote to working men", "Allowed Catholics to sit in Parliament"], 0, "1807 banned the slave trade in British ships; 1833 abolished slavery itself across the Empire."],
+    ["Who was William Wilberforce?", ["An evangelical Christian MP who helped change the law on slavery", "The first Prime Minister", "An engineer who built railways", "A leader of the Chartists"], 0, "He helped turn public opinion against the slave trade."],
+    ["After 1833, about how many Indian and Chinese workers were brought in to replace freed slaves?", ["2 million", "200,000", "20,000", "20 million"], 0, "They worked on plantations, in mines, on railways and in the army."],
+    ["In which year did Britain recognise the independence of the 13 American colonies?", ["1783", "1776", "1801", "1815"], 0, "They declared independence in 1776; Britain recognised it in 1783."],
+    ["Where can Nelson's ship, HMS Victory, be visited?", ["Portsmouth", "Plymouth", "Liverpool", "Greenwich"], 0, "Nelson's Column in Trafalgar Square is a monument to him."],
+    ["What did the Duke of Wellington later become?", ["Prime Minister", "King", "Lord Protector", "Archbishop of Canterbury"], 0, "The 'Iron Duke' defeated Napoleon at Waterloo in 1815."],
+    ["In which year was the first Union Flag created, from the flags of England and Scotland?", ["1606", "1707", "1801", "1588"], 0, "Wales was already united with England, so the Welsh dragon isn't on it. Ireland's cross was added in 1801."],
+    ["What does the cross of St Patrick look like?", ["A diagonal red cross on a white ground", "A red cross on a white ground", "A diagonal white cross on a blue ground", "A red dragon on white and green"], 0, "St George: red cross on white. St Andrew: diagonal white cross on blue."],
+    ["How old was Victoria when she became queen in 1837?", ["18", "21", "25", "30"], 0, "She reigned until 1901, almost 64 years."],
+    ["Between 1853 and 1913, about how many British citizens left the UK to live overseas?", ["13 million", "1 million", "130,000", "30 million"], 0, "Many were encouraged to settle across the Empire."],
+    ["In 1847, a new law limited the working day for women and children to how many hours?", ["10", "8", "12", "6"], 0, "Working conditions in factories gradually began to improve."],
+    ["Who pioneered the railway engine just before Victoria came to the throne?", ["George and Robert Stephenson", "Isambard Kingdom Brunel", "James Watt", "Richard Arkwright"], 0, "The father and son led the way, and railways expanded hugely in the Victorian period."],
+    ["In the 19th century, the UK produced more than half of the world's…", ["iron, coal and cotton cloth", "tea, sugar and tobacco", "gold, silver and copper", "wool, wheat and timber"], 0, "British industry led the world, and the UK also became a centre for insurance and banking."],
+    ["In the Crimean War (1853–56), Britain fought against which country?", ["Russia", "France", "Turkey", "Germany"], 0, "Britain fought alongside Turkey and France against Russia."],
+    ["Where was Florence Nightingale born?", ["Italy", "London", "Turkey", "Scotland"], 0, "She was born in Italy to English parents."],
+    ["In which TWO years did Acts of Parliament give married women the right to keep their own earnings and property?", ["1870", "1882", "1832", "1928"], [0, 1], "Before 1870, a wife's earnings and property automatically belonged to her husband."],
+    ["Who campaigned for Irish 'Home Rule' in the 19th century?", ["Charles Stuart Parnell", "William Wilberforce", "Robert Burns", "Sir Robert Walpole"], 0, "Home Rule meant Ireland staying in the UK but with its own parliament. Others, such as the Fenians, wanted full independence."],
+    ["Who were the Chartists?", ["A movement campaigning for reform, including votes for working men", "Supporters of the exiled Stuart kings", "Protestant settlers in Ulster", "Opponents of the Corn Laws"], 0, "Another Reform Act, in 1867, gave many working men in towns the vote."],
+    ["Which TWO books did Rudyard Kipling write?", ["Just So Stories", "The Jungle Book", "Treasure Island", "Kidnapped"], [0, 1], "Treasure Island and Kidnapped are by Robert Louis Stevenson."]
+  ];
+  B.f6 = [
+    ["Whose assassination in 1914 set off the First World War?", ["Archduke Franz Ferdinand of Austria", "The Tsar of Russia", "King Edward VII", "The Kaiser of Germany"], 0, "Britain went to war alongside the Allied Powers."],
+    ["In which year was a Home Rule bill for Ireland introduced in Parliament?", ["1913", "1801", "1922", "1949"], 0, "Protestants in the north opposed it, and the war delayed it."],
+    ["What was the Easter Rising of 1916?", ["An uprising in Dublin against British rule", "A strike by miners in Wales", "A suffragette protest in London", "A mutiny in the Royal Navy"], 0, "Its leaders were executed under military law, and a guerrilla war followed."],
+    ["How many counties in the north of Ireland stayed in the UK as Northern Ireland?", ["Six", "Four", "Nine", "Twelve"], 0, "The six mainly Protestant counties stayed in the UK when Ireland split in 1922."],
+    ["In which year did the Irish Free State become a republic?", ["1949", "1922", "1916", "1973"], 0, "Northern Ireland remained part of the UK."],
+    ["When did the Great Depression begin?", ["1929", "1919", "1936", "1945"], 0, "Heavy industries such as shipbuilding were badly hit, but car and aviation industries grew."],
+    ["Which TWO writers were prominent in Britain in the 1930s?", ["Graham Greene", "Evelyn Waugh", "Charles Dickens", "Jane Austen"], [0, 1], "It was a time of cultural blossoming. Dickens and Austen were 19th-century novelists."],
+    ["In 1936, the BBC began what?", ["The world's first regular television service", "Its first radio broadcasts", "The first colour TV channel", "The Proms"], 0, "BBC radio began in 1922; regular TV followed in 1936."],
+    ["Which countries were the Axis powers in the Second World War?", ["Germany, Italy and Japan", "Germany, Russia and Turkey", "Germany, Austria and Bulgaria", "Italy, Spain and Japan"], 0, "Britain and its allies fought the Axis powers."],
+    ["As well as London, which city does the handbook name as bombed in the Blitz?", ["Coventry", "Oxford", "Inverness", "Stratford-upon-Avon"], 0, "The Blitz was the German bombing of London and other British cities, such as Coventry."],
+    ["When did Germany surrender, the day now known as VE Day?", ["8 May 1945", "6 June 1944", "11 November 1918", "15 August 1945"], 0, "6 June 1944 was D-Day. Japan surrendered in August 1945."],
+    ["Who led the scientists who first split the atom?", ["Ernest Rutherford", "Alexander Fleming", "Alan Turing", "Isaac Newton"], 0, "New Zealand-born Rutherford worked at Manchester and Cambridge universities."],
+    ["What was Alexander Fleming researching when he discovered penicillin in 1928?", ["Influenza (flu)", "Malaria", "Diabetes", "Tuberculosis"], 0, "Florey and Chain later developed penicillin into a usable drug."],
+    ["Which TWO scientists developed penicillin into a usable drug?", ["Howard Florey", "Ernst Chain", "John Macleod", "Francis Crick"], [0, 1], "By the 1940s it was in mass production. Fleming won the Nobel Prize in Medicine in 1945."],
+    ["In 2002, what was Winston Churchill voted?", ["The greatest Briton of all time", "Person of the Century", "The best-loved author", "The bravest soldier of the war"], 0, "After his death in 1965 he was given a state funeral."],
+    ["Which TWO were among Beveridge's five 'Giant Evils'?", ["Want", "Disease", "Crime", "War"], [0, 1], "The five: Want, Disease, Ignorance, Squalor and Idleness."],
+    ["Which TWO did the 1945 Labour government take into public ownership?", ["The railways", "The coal mines", "Supermarkets", "Newspapers"], [0, 1], "Gas, water and electricity supplies were also nationalised."],
+    ["How many countries were granted independence in 1947?", ["Nine", "Two", "Twenty", "Fifty-four"], 0, "They included India, Pakistan and Ceylon (now Sri Lanka)."],
+    ["Which Prime Minister made the 'wind of change' speech about independence for colonies?", ["Harold Macmillan", "Clement Attlee", "Winston Churchill", "Margaret Thatcher"], 0, "Macmillan was Conservative PM during the prosperous late 1950s."],
+    ["Where was the poet Dylan Thomas born?", ["Swansea", "Cardiff", "Aberystwyth", "Liverpool"], 0, "Best known for Under Milk Wood. There's a statue and a Dylan Thomas Centre in Swansea."],
+    ["In the 1950s, where did bus companies set up recruitment centres?", ["The West Indies", "India", "Uganda", "Poland"], 0, "Textile and engineering firms recruited workers from India and Pakistan."],
+    ["Where was Margaret Thatcher from?", ["Grantham, Lincolnshire", "Finchley, London", "Manchester", "Edinburgh"], 0, "The daughter of a grocer, she trained as a chemist and a lawyer."],
+    ["Margaret Thatcher was the longest-serving Prime Minister of the 20th century.", T, 0, "True. She served from 1979 to 1990."],
+    ["In 1982, which country invaded the Falkland Islands?", ["Argentina", "Chile", "Spain", "Brazil"], 0, "A British naval task force recovered the islands."],
+    ["Which TWO parties formed the coalition government in 2010?", ["Conservatives", "Liberal Democrats", "Labour", "The Scottish National Party"], [0, 1], "No party won a majority, for the first time since February 1974. David Cameron became PM."],
+    ["Where was the world's first 'test-tube baby' born, in 1978?", ["Oldham, Lancashire", "Cambridge", "Edinburgh", "London"], 0, "IVF was pioneered by Sir Robert Edwards and Patrick Steptoe."],
+    ["In which year was the first cash machine (ATM) put into use, by Barclays in Enfield?", ["1967", "1957", "1977", "1987"], 0, "James Goodfellow invented the cash machine in the 1960s."],
+    ["Who invented the hovercraft?", ["Sir Christopher Cockerell", "Sir Frank Whittle", "John Logie Baird", "Sir Robert Watson-Watt"], 0, "In the 1950s. Whittle: jet engine. Baird: television. Watson-Watt: radar."],
+    ["Who co-discovered insulin, used to treat diabetes?", ["John Macleod", "Alexander Fleming", "Sir Peter Mansfield", "Alan Turing"], 0, "Macleod was a Scottish physician."],
+    ["Who co-invented the MRI scanner?", ["Sir Peter Mansfield", "Sir Tim Berners-Lee", "Sir Ian Wilmut", "Francis Crick"], 0, "MRI gives doctors exact, non-invasive images of internal organs."]
+  ];
+
+  B.f7 = [
+    ["According to the handbook, what was the UK's population in 2010?", ["Just over 62 million", "About 50 million", "About 40 million", "Just over 70 million"], 0, "It grew from about 40 million in 1901 to just over 62 million in 2010."],
+    ["The number of people in the UK aged 85 and over is at a record high.", T, 0, "True. People are living longer than ever before."],
+    ["About what share of the UK workforce is made up of women?", ["About half", "About a quarter", "About a third", "About three quarters"], 0, "Women make up about half the workforce, and more women than men now go to university."],
+    ["In which year was no census taken, because of the Second World War?", ["1941", "1901", "1951", "1931"], 0, "A census has been held every ten years since 1801, except in 1941."],
+    ["For how long are individual census forms kept confidential?", ["100 years", "10 years", "30 years", "50 years"], 0, "After 100 years they can be consulted, for example for family history."],
+    ["Which TWO are UK banknotes rather than coins?", ["£20", "£50", "£2", "50p"], [0, 1], "Notes: £5, £10, £20 and £50. Coins go up to £2."],
+    ["In the 2011 Census, about what share of people said they had no religion?", ["A quarter", "A tenth", "Half", "Three quarters"], 0, "59% said they were Christian; 25% said they had no religion."],
+    ["For how long is the Moderator of the General Assembly of the Church of Scotland appointed?", ["One year", "Five years", "For life", "Until the monarch dies"], 0, "The Church of Scotland is run by ministers and elders and isn't a state church."],
+    ["Who is the Supreme Governor of the Church of England?", ["The monarch", "The Archbishop of Canterbury", "The Prime Minister", "The Archbishop of York"], 0, "The Archbishop of Canterbury is its spiritual leader."],
+    ["Which festival lasts eight days and involves lighting candles on a menorah?", ["Hanukkah", "Diwali", "Vaisakhi", "Eid al-Fitr"], 0, "The Jewish festival is usually in November or December."],
+    ["What does Eid al-Fitr celebrate?", ["The end of Ramadan, a month of fasting", "The founding of the Khalsa", "The victory of good over evil", "The birth of the prophet Ibrahim"], 0, "Muslims thank Allah for giving them the strength to complete the fast."],
+    ["During Eid ul Adha in Britain, where must an animal be sacrificed?", ["In a slaughterhouse", "At home", "In a mosque", "In a public park"], 0, "Eid ul Adha remembers that the prophet Ibrahim was willing to sacrifice his son when God ordered him to."],
+    ["When is Father's Day?", ["The third Sunday in June", "The first Sunday in May", "Three weeks before Easter", "The last Sunday in October"], 0, "Mothering Sunday is the Sunday three weeks before Easter."],
+    ["Which statement is correct?", ["Good Friday marks the death of Jesus; Easter Sunday marks his resurrection", "Good Friday marks the birth of Jesus; Easter Sunday marks his death"], 0, "Christmas Day, 25 December, celebrates his birth."],
+    ["In which year did the Gunpowder Plot take place?", ["1605", "1588", "1666", "1066"], 0, "Guy Fawkes and a group of Catholics planned to blow up the Houses of Parliament. It's remembered on 5 November."],
+    ["On Remembrance Day, how long is the silence and when is it kept?", ["Two minutes, at 11am", "One minute, at midday", "Five minutes, at 11pm", "Ten minutes, at dawn"], 0, "It marks the end of the First World War at 11am on 11 November 1918."],
+    ["Which TWO countries play in rugby's Six Nations with England, Scotland, Wales and Ireland?", ["France", "Italy", "Australia", "New Zealand"], [0, 1], "Northern Ireland plays rugby as part of the Ireland team."],
+    ["Where is Royal Ascot?", ["Berkshire", "Liverpool", "Ayr", "Newmarket"], 0, "The Grand National is at Aintree near Liverpool; the Scottish Grand National is at Ayr."],
+    ["Where was the first tennis club founded, in 1872?", ["Leamington Spa", "Wimbledon", "Edinburgh", "Oxford"], 0, "Modern tennis developed in England in the late 19th century."],
+    ["Wimbledon is the only Grand Slam tennis event played on grass.", T, 0, "True. It's also the oldest tennis tournament in the world."],
+    ["What are Sir Francis Chichester and Sir Robin Knox-Johnston famous for?", ["Sailing single-handed around the world", "Climbing Everest", "Winning the Tour de France", "Rowing the Atlantic"], 0, "Chichester did it in 1966–67; Knox-Johnston was the first to do it without stopping, in 1969."],
+    ["In 2004, Dame Ellen MacArthur became the fastest person to do what?", ["Sail around the world single-handed", "Swim the English Channel", "Cycle from Land's End to John O'Groats", "Run the London Marathon"], 0, "She is a yachtswoman."],
+    ["Where was the main site of the 2012 Olympic Games?", ["Stratford, east London", "Wembley", "Greenwich", "Stoke Mandeville"], 0, "Team GB finished third in the medal table."],
+    ["Who was Dr Sir Ludwig Guttmann?", ["A German refugee doctor whose work led to the Paralympics", "The founder of the modern Olympic Games", "The first Briton to win the Tour de France", "The designer of the 2012 Olympic Park"], 0, "He worked at Stoke Mandeville hospital in Buckinghamshire."],
+    ["Which sport is Sir Jackie Stewart famous for?", ["Motor racing", "Golf", "Cycling", "Tennis"], 0, "The Scottish driver won the Formula 1 world championship three times."],
+    ["In which sport did Torvill and Dean win Olympic gold in 1984?", ["Ice dancing", "Rowing", "Tennis", "Sailing"], 0, "They also won four world championships in a row."],
+    ["Mo Farah won Olympic gold in 2012 at which TWO distances?", ["5,000 metres", "10,000 metres", "800 metres", "1,500 metres"], [0, 1], "Born in Somalia, he was the first Briton to win Olympic gold at 10,000 metres. Kelly Holmes won the 800 and 1,500 metres in 2004."],
+    ["In 2012, which Grand Slam singles title did Andy Murray win?", ["The US Open", "Wimbledon", "The French Open", "The Australian Open"], 0, "The first British man since 1936 to win a Grand Slam singles title. He was runner-up at Wimbledon that year."],
+    ["Who won the heptathlon gold medal at the 2012 Olympics?", ["Jessica Ennis", "Kelly Holmes", "Ellie Simmonds", "Tanni Grey-Thompson"], 0, "The heptathlon has seven track and field events."],
+    ["Sir Chris Hoy won six Olympic gold medals in which sport?", ["Cycling", "Rowing", "Swimming", "Sailing"], 0, "The Scottish cyclist has also won 11 world championship titles."],
+    ["Which Paralympian won 16 medals, including 11 golds, and the London Marathon six times?", ["Baroness Tanni Grey-Thompson", "Ellie Simmonds", "Jessica Ennis", "Dame Kelly Holmes"], 0, "She also broke 30 world records. Wheelchair athlete David Weir has also won the London Marathon six times."],
+    ["At what age can a young person go into a pub, if the landlord allows, though not drink alcohol?", ["14", "10", "16", "18"], 0, "At 16 they can drink wine or beer with a meal in a hotel or restaurant if they're with someone over 18."],
+    ["Which TWO are national flowers of UK nations?", ["The thistle (Scotland)", "The daffodil (Wales)", "The tulip (England)", "The poppy (Northern Ireland)"], [0, 1], "England: the rose. Scotland: the thistle. Wales: the daffodil. Northern Ireland: the shamrock."],
+    ["Who first built the Tower of London?", ["William the Conqueror", "Henry VIII", "Alfred the Great", "Edward I"], 0, "Yeoman Warders ('Beefeaters') give tours, and the Crown Jewels are kept there."],
+    ["About how tall is the London Eye?", ["135 metres (443 feet)", "35 metres", "350 metres", "1,000 metres"], 0, "It was built to celebrate the millennium, on the south bank of the Thames."]
+  ];
+
+  B.f8 = [
+    ["Henry Purcell was the organist at which church?", ["Westminster Abbey", "St Paul's Cathedral", "York Minster", "Canterbury Cathedral"], 0, "He wrote church music and operas and developed a distinctly British style."],
+    ["Where was Sir Edward Elgar born?", ["Worcester", "London", "Manchester", "Cardiff"], 0, "He wrote the Pomp and Circumstance Marches."],
+    ["Which piece by Elgar is usually sung at the Last Night of the Proms?", ["Land of Hope and Glory", "Jupiter", "Messiah", "Façade"], 0, "It's March No 1 of his Pomp and Circumstance Marches."],
+    ["Which composer wrote coronation marches for George VI and Elizabeth II?", ["Sir William Walton", "Benjamin Britten", "Gustav Holst", "Henry Purcell"], 0, "Walton also wrote film music; his best-known works include Façade and Belshazzar's Feast."],
+    ["Which TWO operas did Benjamin Britten write?", ["Peter Grimes", "Billy Budd", "The Mikado", "HMS Pinafore"], [0, 1], "The Mikado and HMS Pinafore are comic operas by Gilbert and Sullivan."],
+    ["Which festival did Benjamin Britten found?", ["The Aldeburgh festival in Suffolk", "Glastonbury", "The Proms", "The National Eisteddfod"], 0, "Britten also wrote A Young Person's Guide to the Orchestra."],
+    ["Since which year has the BBC organised the Proms?", ["1927", "1851", "1945", "1967"], 0, "The Proms is an eight-week summer season of orchestral concerts."],
+    ["What is the Mercury Music Prize awarded for?", ["The best album from the UK and Ireland", "The best classical concert", "The best new musical", "Lifetime achievement in pop"], 0, "It's awarded each September. The Brit Awards cover British pop music."],
+    ["Which TWO are major British music festivals?", ["Glastonbury", "The Isle of Wight Festival", "Wimbledon", "The Chelsea Flower Show"], [0, 1], "The V Festival is another. Wimbledon is tennis; the Chelsea Flower Show is gardening."],
+    ["Which TWO musicals did Andrew Lloyd Webber write?", ["Evita", "Cats", "The Mikado", "The Mousetrap"], [0, 1], "Also Jesus Christ Superstar and The Phantom of the Opera. The Mikado is Gilbert and Sullivan; The Mousetrap is Agatha Christie's play."],
+    ["In a pantomime, who traditionally plays the 'dame'?", ["A man", "A child", "A woman", "A puppet"], 0, "Pantomimes are family shows at Christmas, based on fairy stories. A pantomime animal is played by two actors."],
+    ["In which year were films first shown publicly in the UK?", ["1896", "1851", "1922", "1936"], 0, "Film screenings quickly became popular."],
+    ["Which British film helped boost morale during the Second World War?", ["In Which We Serve", "Chariots of Fire", "Four Weddings and a Funeral", "Lawrence of Arabia"], 0, "The others came later: 1981, 1994 and 1962."],
+    ["Which TWO British comedies does the handbook name from the high point of British film comedy?", ["Passport to Pimlico", "The Ladykillers", "Brief Encounter", "The Third Man"], [0, 1], "The handbook calls the 1950s and 1960s a high point, with these and later the Carry On films."],
+    ["According to the handbook, how many Oscars has Nick Park won?", ["Four", "One", "Two", "Ten"], 0, "Three of them were for Wallace and Gromit films."],
+    ["What does BAFTA stand for?", ["British Academy of Film and Television Arts", "British Association of Film and Theatre Actors", "Board of Arts, Film and Television Awards", "British Awards for Film, Theatre and Animation"], 0, "Its annual film awards are the British equivalent of the Oscars."],
+    ["Which painter from Flanders painted many portraits of the royal family?", ["Sir Anthony Van Dyck", "David Hockney", "John Constable", "Henry Moore"], 0, "He spent many years in England."],
+    ["What is Thomas Gainsborough best known for?", ["Portraits, often of people in country or garden scenery", "Landscapes of Dedham Vale", "Large bronze sculptures", "Pop art"], 0, "Constable painted Dedham Vale; Henry Moore made bronze sculptures; David Hockney was a pop artist."],
+    ["Which TWO painters were Pre-Raphaelites?", ["Dante Gabriel Rossetti", "Sir John Millais", "Lucian Freud", "David Hockney"], [0, 1], "William Holman Hunt was another. They painted detailed pictures, often on religious or literary themes, in bright colours."],
+    ["Which TWO buildings did Inigo Jones design?", ["The Queen's House at Greenwich", "The Banqueting House in Whitehall", "St Paul's Cathedral", "St Pancras Station"], [0, 1], "Wren designed St Paul's; St Pancras is 19th-century Gothic revival."],
+    ["Which Scottish architect designed Dumfries House and its interiors?", ["Robert Adam", "Sir Edwin Lutyens", "Sir Norman Foster", "Inigo Jones"], 0, "Adam designed the inside decoration as well as the building."],
+    ["Which TWO buildings are examples of 19th-century Gothic revival?", ["The Houses of Parliament", "St Pancras Station", "The Banqueting House", "The London Eye"], [0, 1], "The medieval 'gothic' style became popular again in the 19th century."],
+    ["Sir Edwin Lutyens designed buildings in which city abroad?", ["New Delhi", "New York", "Sydney", "Cape Town"], 0, "He also designed the Cenotaph in Whitehall and many war memorials."],
+    ["Which TWO are modern British architects?", ["Sir Norman Foster", "Dame Zaha Hadid", "Thomas Chippendale", "Capability Brown"], [0, 1], "Lord (Richard) Rogers is another. Chippendale designed furniture; Capability Brown designed landscapes."],
+    ["What was Gertrude Jekyll famous for?", ["Using colour in garden design", "Designing Art Deco ceramics", "Writing detective novels", "Founding the National Trust"], 0, "Clarice Cliff designed Art Deco ceramics."],
+    ["Which TWO are British fashion designers?", ["Mary Quant", "Vivienne Westwood", "Clarice Cliff", "Gertrude Jekyll"], [0, 1], "Alexander McQueen is another. Clarice Cliff designed ceramics; Gertrude Jekyll designed gardens."],
+    ["Who wrote Pride and Prejudice?", ["Jane Austen", "Charlotte Brontë", "Thomas Hardy", "Charles Dickens"], 0, "Her novels are about marriage and family relationships."],
+    ["Which novel by Thomas Hardy is about rural society?", ["Far from the Madding Crowd", "Brighton Rock", "Lucky Jim", "Decline and Fall"], 0, "Jude the Obscure is another. Brighton Rock: Greene. Lucky Jim: Amis. Decline and Fall: Waugh."],
+    ["Who wrote Brideshead Revisited?", ["Evelyn Waugh", "Graham Greene", "Sir Kingsley Amis", "Thomas Hardy"], 0, "Waugh also wrote satirical novels such as Decline and Fall and Scoop."],
+    ["Roald Dahl was born in Wales to parents from which country?", ["Norway", "Denmark", "Germany", "Sweden"], 0, "He served in the RAF in the Second World War and wrote Charlie and the Chocolate Factory."],
+    ["In 2003, which novel was voted the country's best-loved book?", ["The Lord of the Rings", "Pride and Prejudice", "Harry Potter and the Philosopher's Stone", "Oliver Twist"], 0, "J R R Tolkien wrote it."],
+    ["What is Beowulf?", ["An Anglo-Saxon poem about a hero who fights monsters", "A Viking saga about King Cnut", "A Shakespeare play", "A Welsh folk song"], 0, "It's one of the earliest poems in the English tradition."],
+    ["Who wrote the poem Paradise Lost?", ["John Milton", "William Wordsworth", "Lord Byron", "Geoffrey Chaucer"], 0, "Milton wrote in the 17th century."],
+    ["Where are many famous poets buried or commemorated?", ["Poets' Corner in Westminster Abbey", "The Globe Theatre", "St Paul's Cathedral", "The British Library"], 0, "Poets' Corner is in Westminster Abbey, London."],
+    ["Seamus Heaney won the Nobel Prize in Literature as a…", ["poet", "novelist", "playwright", "journalist"], 0, "William Golding was a novelist, and Harold Pinter a playwright."]
+  ];
+
+  B.f9 = [
+    ["According to the handbook, since which year has Queen Elizabeth II reigned?", ["1952", "1945", "1960", "1937"], 0, "She succeeded her father in 1952. She died in 2022, and the monarch is now King Charles III."],
+    ["When the monarch opens a new session of Parliament, the speech sets out whose plans?", ["The government's", "The monarch's own", "The Speaker's", "The House of Lords'"], 0, "The speech sets out the government's policies for the year ahead."],
+    ["Acts of Parliament are made in the monarch's name.", T, 0, "True. The monarch gives Royal Assent but stays politically neutral."],
+    ["Which TWO are part of the monarch's role?", ["Receiving foreign ambassadors", "Hosting visiting heads of state", "Choosing government policy", "Chairing Cabinet meetings"], [0, 1], "The monarch represents the UK; policy is decided by the elected government."],
+    ["Since 1999, how do hereditary peers sit in the House of Lords?", ["They elect a few of their number to represent them", "They all sit automatically", "The Prime Minister chooses them", "They can't sit at all"], 0, "In 1999 they lost the automatic right to attend."],
+    ["Who formally appoints life peers?", ["The monarch, on the advice of the Prime Minister", "The House of Commons", "The Speaker", "Voters at a general election"], 0, "Other party leaders and an independent Appointments Commission also nominate peers."],
+    ["The House of Commons can overrule the House of Lords.", T, 0, "True, though it rarely uses this power. The Lords can suggest amendments and propose new laws."],
+    ["What happens if an MP dies or resigns?", ["A by-election is held in their constituency", "Their party appoints a replacement", "The seat stays empty until the next general election", "The Speaker takes over the seat"], 0, "Voters in that constituency choose a new MP."],
+    ["What can happen if no party wins a majority at a general election?", ["Two parties may join together to form a coalition", "The monarch chooses the government", "The election is cancelled", "The House of Lords forms the government"], 0, "This happened in 2010."],
+    ["Members of the House of Lords can stand for election to the House of Commons.", T, 1, "False. They can stand for all other public offices, but not the Commons."],
+    ["Which TWO groups cannot stand for public office?", ["Members of the armed forces", "Civil servants", "Teachers", "Doctors"], [0, 1], "People found guilty of certain criminal offences are also excluded."],
+    ["What is an MP who doesn't represent one of the main political parties called?", ["An independent", "A peer", "A whip", "A crossbencher"], 0, "Most MPs belong to a party; a few are independents."],
+    ["Which organisation represents the views of British business?", ["The CBI (Confederation of British Industry)", "Greenpeace", "Amnesty International", "The Commonwealth"], 0, "Pressure and lobby groups try to influence policy. Greenpeace campaigns on the environment, Amnesty International on human rights."],
+    ["Which TWO are core values of the civil service?", ["Integrity", "Impartiality", "Loyalty to the governing party", "Secrecy"], [0, 1], "The four: integrity, honesty, objectivity and impartiality, which includes being politically neutral."],
+    ["When are local council elections usually held?", ["In May", "In January", "In September", "On 5 November"], 0, "For most local authorities, every year in May."],
+    ["How many local authorities does London have?", ["33", "12", "50", "100"], 0, "The Greater London Authority and the Mayor of London coordinate policy across the capital."],
+    ["What is Chequers?", ["The Prime Minister's country house", "The Speaker's office", "The Chancellor's London home", "The room where the Cabinet meets"], 0, "The PM's official home is 10 Downing Street."],
+    ["Which minister is responsible for relations with other countries?", ["The Foreign Secretary", "The Home Secretary", "The Chancellor of the Exchequer", "The Leader of the Opposition"], 0, "The Home Secretary handles crime, policing and immigration; the Chancellor, the economy."],
+    ["What is the shadow cabinet?", ["Senior opposition MPs who challenge the government", "Ministers who work in secret", "Former Prime Ministers", "Civil servants who advise the Cabinet"], 0, "The leader of the opposition appoints them, and they put forward alternative policies."],
+    ["About how many senior MPs does the Prime Minister appoint to the Cabinet?", ["About 20", "About 5", "About 100", "About 650"], 0, "The Cabinet usually meets weekly."],
+    ["What is Hansard?", ["The official record of what is said in Parliament", "The monarch's annual speech", "A list of everyone on the electoral register", "The rule book for elections"], 0, "Debates are also broadcast on television."],
+    ["By law, radio and TV coverage of political parties must be balanced.", T, 0, "True. Rival viewpoints must get equal time. Newspapers, by contrast, are free to take sides."],
+    ["Who can look at the electoral register?", ["Anyone, under supervision", "Only the police", "Only the person named on it", "Only MPs"], 0, "Local authorities keep it, and a version of it can be bought."],
+    ["When was the Parliament of Northern Ireland abolished?", ["1972", "1922", "1998", "1949"], 0, "Set up in 1922 when Ireland was divided, it was abolished shortly after the Troubles broke out."],
+    ["How does power-sharing in the Northern Ireland Assembly work?", ["Ministerial posts are shared among the main parties", "The UK and Irish governments take turns", "Each county elects its own minister", "The Speaker holds all ministerial posts"], 0, "The Assembly was set up soon after the 1998 Good Friday (Belfast) Agreement."],
+    ["The Scottish Parliament, the Welsh Assembly and the Northern Ireland Assembly are all elected by a form of proportional representation.", T, 0, "True. MPs at Westminster are elected by first past the post."],
+    ["How many members sit on the UN Security Council?", ["15", "5", "27", "193"], 0, "The UK is one of the five permanent members."],
+    ["Which statement about the Commonwealth is correct?", ["Membership is voluntary, and it can suspend members", "It can make laws for its member countries"], 0, "It has no power over its members' laws."],
+    ["According to the handbook, how many members does the Council of Europe have?", ["47", "28", "54", "15"], 0, "The handbook says 47 (it's 46 today). It can't make laws, but it draws up conventions and charters."],
+    ["Which TWO are responsibilities of an MP?", ["Representing everyone in their constituency", "Scrutinising and commenting on what the government is doing", "Appointing judges", "Writing the monarch's speech"], [0, 1], "MPs also help create new laws and debate important national issues."]
+  ];
+
+  B.f10 = [
+    ["Which of these is a criminal offence?", ["Selling tobacco to someone under 18", "Paying a phone bill late", "A landlord refusing to repair a boiler", "Returning faulty goods to a shop"], 0, "The others are civil matters, settled between people or organisations."],
+    ["Smoking in nearly every enclosed public place is illegal.", T, 0, "True. It's one of the criminal offences the handbook lists."],
+    ["It is legal to carry a knife if it's for self-defence.", T, 1, "False. Carrying a weapon of any kind is a criminal offence, even for self-defence."],
+    ["Which TWO are civil law matters?", ["A dispute with an employer over unfair dismissal", "A complaint about faulty goods", "Carrying a weapon", "Racial crime"], [0, 1], "Civil law covers housing, employment, consumer rights and debt."],
+    ["Which number should you call for the police when it isn't an emergency?", ["101", "999", "112", "111"], 0, "999 or 112 are for emergencies."],
+    ["Who do Police and Crime Commissioners appoint?", ["The local Chief Constable", "Magistrates", "Local MPs", "Judges"], 0, "Elected in England and Wales since 2012, they also set local police priorities and budgets."],
+    ["In Northern Ireland, who investigates complaints against the police?", ["The Police Ombudsman", "The Home Secretary", "The Chief Constable", "A Sheriff Court"], 0, "England, Wales and Scotland have their own independent bodies."],
+    ["Which TWO things must police officers NOT do?", ["Be rude or abusive", "Commit racial discrimination", "Arrest someone suspected of a crime", "Keep the peace"], [0, 1], "They also must not misuse their authority or make a false statement."],
+    ["If judges find the government has acted illegally, what must the government do?", ["Change its policies or ask Parliament to change the law", "Ignore the ruling", "Dismiss the judges", "Call a general election"], 0, "Judges are independent of the government."],
+    ["In Northern Ireland, who hears minor criminal cases?", ["A District Judge or Deputy District Judge, who is legally qualified and paid", "Unpaid magistrates with no legal qualifications", "A jury of 15", "A sheriff"], 0, "England and Wales use magistrates; Scotland uses Justices of the Peace."],
+    ["Magistrates in England and Wales usually work unpaid and don't need legal qualifications.", T, 0, "True. They are trained and supported by a legal adviser."],
+    ["In Scotland, where are the most serious criminal cases, such as murder, heard?", ["The High Court", "A Sheriff Court", "A Justice of the Peace Court", "The Court of Session"], 0, "Other serious cases go to a Sheriff Court. The Court of Session is a civil court."],
+    ["How are members of a jury chosen?", ["At random from the local electoral register", "By the judge", "By the police", "They volunteer"], 0, "A jury has 12 members in England, Wales and Northern Ireland, and 15 in Scotland."],
+    ["According to the handbook, what third verdict could a Scottish jury give, besides guilty and not guilty?", ["Not proven", "Not certain", "Case dismissed", "Guilty with reasons"], 0, "Scotland abolished 'not proven' for new trials from 1 January 2026, but the handbook the test is set from still includes it."],
+    ["Which statement about Youth Courts is correct?", ["The public can't attend, and the young person's name can't be published", "Hearings are open to the public and can be televised"], 0, "Parents or carers are expected to attend."],
+    ["How does Scotland deal with children and young people who have committed an offence?", ["Through the Children's Hearings System", "In a Youth Court", "In the Crown Court", "Through youth conferencing"], 0, "Northern Ireland uses youth conferencing; England and Wales have Youth Courts."],
+    ["In England and Wales, which court deals with civil disputes such as money owed, personal injury and divorce?", ["The County Court", "The Crown Court", "The Magistrates' Court", "The Youth Court"], 0, "In Scotland most of these go to the Sheriff Court."],
+    ["In Scotland, where are serious civil cases heard?", ["The Court of Session in Edinburgh", "The High Court in London", "The Crown Court", "A Justice of the Peace Court"], 0, "In England, Wales and Northern Ireland they go to the High Court."],
+    ["According to the handbook, what is the small claims limit in Scotland and Northern Ireland?", ["£3,000", "£5,000", "£10,000", "£1,000"], 0, "The handbook gives £5,000 for England and Wales. Limits have risen since."],
+    ["Which TWO are rights under the European Convention on Human Rights?", ["The right to life", "Prohibition of torture", "The right to free housing", "The right to a job"], [0, 1], "Others include a fair trial, freedom of expression, and freedom of thought, conscience and religion."],
+    ["Under the Equality Act 2010, it's illegal to discriminate because of which TWO?", ["Age", "Disability", "Income", "Where you went to school"], [0, 1], "Others include sex, race, religion or belief, sexual orientation, and pregnancy and maternity."],
+    ["Forcing a partner to have sex is rape, even if the couple are married.", T, 0, "True. Domestic violence is a serious crime, whoever the victim is."],
+    ["Taking a girl abroad for female genital mutilation is legal if FGM is legal in that country.", T, 1, "False. FGM is illegal in the UK, and so is taking a girl abroad for it."],
+    ["Which statement is correct?", ["An arranged marriage, where both people agree, is legal; a forced marriage is a crime", "Arranged and forced marriages are both crimes"], 0, "Courts can issue Forced Marriage Protection Orders."],
+    ["Which government department collects taxes?", ["HM Revenue & Customs (HMRC)", "The DVLA", "The Home Office", "The Bank of England"], 0, "Employees usually pay through PAYE; the self-employed through self-assessment."],
+    ["When are young people sent their National Insurance number?", ["Just before their 16th birthday", "At birth", "When they turn 18", "When they get their first job"], 0, "It makes sure your contributions and tax are recorded against your name."],
+    ["What can happen if you don't pay enough National Insurance contributions?", ["You may not get certain benefits or a full State Pension", "You will be sent to prison", "You lose the right to vote", "Your passport is cancelled"], 0, "National Insurance pays for state benefits and services such as the State Pension and the NHS."],
+    ["What is the minimum age to ride a moped?", ["16", "14", "17", "18"], 0, "You must be at least 17 to drive a car or ride a motorcycle."],
+    ["In Northern Ireland, how long must a newly qualified driver display an 'R' plate?", ["One year", "Six months", "Two years", "Three years"], 0, "R stands for 'restricted driver'."],
+    ["According to the handbook, for how long can you drive in the UK on a licence from outside the EU, Iceland, Liechtenstein and Norway?", ["Up to 12 months", "Up to 3 months", "Up to 5 years", "As long as it's valid"], 0, "After that you need a full UK driving licence."],
+    ["It is a criminal offence to drive away from a road accident without stopping.", T, 0, "True. Call 999 or 112 if anyone is hurt, and swap names, addresses and insurance details."],
+    ["Which programme gives 16- and 17-year-olds the chance to volunteer and take part in a community project?", ["National Citizen Service", "Jury service", "The Parent-Teacher Association", "Hansard"], 0, "Volunteering is encouraged, though not required."],
+    ["Which TWO does the handbook suggest to help the environment?", ["Recycling", "Walking, cycling or using public transport", "Buying imported food", "Burning rubbish at home"], [0, 1], "Also: don't drop litter, and buy local produce."],
+    ["In Scotland, how can parents help run their children's school?", ["By joining a parent council or school board", "By becoming a magistrate", "By standing as an MSP", "By joining the police"], 0, "In England, Wales and Northern Ireland, parents can become school governors."],
+    ["What can you join so that your organs may help others after your death?", ["The NHS Organ Donor Register", "The electoral register", "The census", "The National Citizen Service"], 0, "You can also register to give blood."]
+  ];
+
+  /* ---------- Practice-bank engine ---------- */
+  const SET = 10;
+  function prep(rows) {
+    return rows.map(([q, o, a, why], i) => {
+      let opts = o.slice(), ans = [].concat(a);
+      if (o !== T) {
+        let s = [...q].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 2147483647, 11) || 1;
+        const p = [...opts.keys()];
+        for (let k = p.length - 1; k > 0; k--) { s = (s * 16807) % 2147483647; const j = s % (k + 1); [p[k], p[j]] = [p[j], p[k]]; }
+        opts = p.map(k => o[k]); ans = ans.map(x => p.indexOf(x));
+      }
+      return { n: i + 1, q, o: opts, a: ans, why, last: null };
+    });
+  }
+  function drill(key, rows) {
+    const root = document.getElementById(key + "-drill"); if (!root) return;
+    const bank = prep(rows), sets = Math.ceil(bank.length / SET);
+    const bar = document.createElement("div"); bar.className = "chips drill-bar";
+    const stat = document.createElement("p"); stat.className = "small drill-stat"; stat.setAttribute("aria-live", "polite");
+    const list = document.createElement("div"); list.className = "quiz";
+    root.append(bar, stat, list);
+    let view = 0, shown = [], seen = new Set(), got = 0;
+    const wrong = () => bank.filter(x => x.last === false);
+    function status() {
+      const done = bank.filter(x => x.last !== null).length, right = bank.filter(x => x.last === true).length;
+      stat.textContent = `This set: ${got} right of ${seen.size} answered (${shown.length} questions) · Whole bank: ${done} of ${bank.length} answered, ${right} right`;
+    }
+    function chips() {
+      bar.innerHTML = "";
+      const add = (label, v, off) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (view === v ? " on" : ""); b.textContent = label;
+        if (off) b.disabled = true; b.addEventListener("click", () => open(v)); bar.appendChild(b);
+      };
+      for (let i = 0; i < sets; i++) add(`Q${i * SET + 1}–${Math.min((i + 1) * SET, bank.length)}`, i);
+      add("Shuffle 10", "mix");
+      const w = wrong().length; add(`Retry wrong (${w})`, "wrong", w === 0);
+    }
+    function render(item) {
+      const multi = item.a.length > 1, picked = new Set();
+      const d = document.createElement("div"); d.className = "qq";
+      d.innerHTML = `<b><span class="qn">Q${item.n}</span> ${item.q}</b>${multi ? `<span class="small">Choose ${item.a.length}.</span>` : ""}<div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+      const opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+      const judge = () => {
+        const ok = picked.size === item.a.length && item.a.every(x => picked.has(x));
+        opts.querySelectorAll("button").forEach((x, k) => { x.classList.remove("right", "wrong", "on"); if (picked.has(k)) x.classList.add(item.a.includes(k) ? "right" : "wrong"); });
+        fb.textContent = (ok ? "Yes. " : "Not quite. ") + item.why;
+        if (!seen.has(item.n)) { seen.add(item.n); item.last = ok; if (ok) got++; status(); chips(); }
+      };
+      item.o.forEach((txt, oi) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = txt;
+        b.addEventListener("click", () => {
+          if (!multi) { picked.clear(); picked.add(oi); judge(); return; }
+          if (picked.size >= item.a.length) { picked.clear(); opts.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong", "on")); fb.textContent = ""; }
+          picked.add(oi); b.classList.add("on");
+          if (picked.size === item.a.length) judge(); else fb.textContent = `Pick ${item.a.length - picked.size} more.`;
+        });
+        opts.appendChild(b);
+      });
+      return d;
+    }
+    function open(v) {
+      view = v; seen = new Set(); got = 0;
+      if (v === "mix") { const pool = bank.slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } shown = pool.slice(0, SET); }
+      else if (v === "wrong") shown = wrong();
+      else shown = bank.slice(v * SET, (v + 1) * SET);
+      list.innerHTML = ""; shown.forEach(it => list.appendChild(render(it)));
+      chips(); status();
+    }
+    open(0);
+  }
+  Object.keys(B).forEach(k => drill(k, B[k]));
 })();
 </script>
 </body>
