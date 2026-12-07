@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam check · Blast Radius (SAA-C03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #f7f9fc; --grid: #e3e9f3; --ink: #1d2b53; --ink-soft: #4a5878; --marker: #ffe66d; --teal: #1b998b; --coral: #e4572e; --violet: #6c4ab6;
+  --mint: #d6f3ee; --peach: #ffe3dc; --sky: #dbe7ff; --display: "Kalam", cursive; --body: "Source Sans 3", system-ui, sans-serif; --mono: "JetBrains Mono", monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 var(--body); background: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 14px 80px; display: grid; gap: 18px; }
+h1, h2 { font-family: var(--display); margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+p { margin: 0; }
+a { color: var(--violet); }
+.small { font-size: .88rem; color: var(--ink-soft); }
+.eyebrow { font: 600 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.sketch { background: #fff; border: 2px solid var(--ink); border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px; box-shadow: 4px 4px 0 var(--ink); padding: 16px; display: grid; gap: 10px; }
+.q .stem { font-weight: 600; }
+.q label { display: grid; grid-template-columns: 1.6em 1fr; gap: 6px; padding: 8px 10px; border: 2px solid #c9d3e6; border-radius: 10px; cursor: pointer; }
+.q label:hover { border-color: var(--ink); }
+.q input { margin-top: 5px; accent-color: var(--teal); }
+.q label.ok { background: var(--mint); border-color: var(--teal); }
+.q label.bad { background: var(--peach); border-color: var(--coral); }
+.q.done label { cursor: default; }
+.why { display: none; border-left: 4px solid var(--teal); padding: 4px 0 4px 10px; }
+.q.done .why { display: grid; gap: 6px; }
+.q.wrong .why { border-left-color: var(--coral); }
+.tag { font: 600 .7rem var(--mono); background: var(--sky); border-radius: 6px; padding: 1px 6px; }
+.score { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: 8px 0; display: flex; justify-content: space-between; align-items: center; font: 700 1rem var(--mono); }
+button { font: 700 .95rem var(--body); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.hl { background: linear-gradient(transparent 55%, var(--marker) 55%); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:6px">
+    <span class="eyebrow">Blast Radius · exam check</span>
+    <h1>Same rules, new clients</h1>
+    <p>Eight exam-style questions. Each one uses a rule that decided an outcome in the game, applied to a business you haven't seen yet. A few of them flip the answer from the game.</p>
+    <p class="small"><a href="index.html">◂ Back to the game</a> · <a href="../saa-c03-handbook/index.html">SAA-C03 Handbook</a></p>
+  </header>
+  <div class="score"><span id="score">0 / 8 answered</span><button id="reset">Reset</button></div>
+  <div id="qs" style="display:grid;gap:18px"></div>
+  <section class="sketch" id="end" hidden><h2 id="endH"></h2><p id="endP"></p></section>
+</div>
+<script>
+(() => {
+  const HB = "../saa-c03-handbook/index.html#";
+  const FLOOR = { f3: "Floor 3 · Networking", f4: "Floor 4 · Compute", f5: "Floor 5 · Storage", f6: "Floor 6 · Databases", f7: "Floor 7 · Decoupling" };
+  const Q = [
+    { task: "3.1 · 4.1", f: "f5", game: "Refund records",
+      stem: "A hospital keeps X-ray images for 10 years. After the first month an image is opened about once a quarter, and when a doctor asks for one it must load in milliseconds. Which storage is the most cost-effective?",
+      opts: ["S3 Glacier Instant Retrieval", "S3 Standard-IA", "S3 Glacier Flexible Retrieval with expedited retrievals", "S3 One Zone-IA"],
+      why: "Glacier Instant Retrieval returns objects in milliseconds and costs less to store than Standard-IA when data is read about once a quarter.",
+      not: "Standard-IA meets the speed requirement but costs more. An expedited retrieval takes minutes, not milliseconds. One Zone-IA keeps data in one AZ, which is a poor choice for 10-year medical records." },
+    { task: "2.2", f: "f6", game: "AZ-a goes dark",
+      stem: "A payroll application runs on Amazon RDS for MySQL in one Availability Zone. It must keep working if that AZ fails, fail over automatically and lose no committed data. The team wants the least operational overhead.",
+      opts: ["Convert the DB instance to a Multi-AZ deployment", "Create a read replica in another AZ and promote it if the primary fails", "Take nightly snapshots and copy them to another AZ", "Run MySQL on EC2 instances in two AZs with custom replication scripts"],
+      why: "Multi-AZ keeps a synchronous standby in another AZ, and RDS fails over to it automatically, typically in 60–120 seconds.",
+      not: "A read replica uses asynchronous replication and someone has to promote it, so it is neither automatic nor free of data loss. Snapshots lose up to a day of data. Self-managed EC2 adds the most operational work." },
+    { task: "2.1", f: "f7", game: "Bad release",
+      stem: "A photo app uploads images and a fleet of EC2 workers resizes them. Workers sometimes crash during deployments. No resize job may be lost, and a job can wait a few minutes.",
+      opts: ["Put an Amazon SQS queue between the upload service and the workers, and have workers delete each message only after processing", "Publish each job to an Amazon SNS topic with the workers' HTTPS endpoints subscribed", "Have the upload service call the workers through an Application Load Balancer, with retries", "Send jobs to Amazon Data Firehose with the workers as the destination"],
+      why: "SQS stores the message until a worker deletes it. If a worker crashes mid-job, the message becomes visible again after the visibility timeout and another worker picks it up.",
+      not: "SNS pushes the message and retries, then discards it unless a dead-letter queue is attached. Direct calls fail while the workers are down. Firehose delivers to destinations such as S3, Redshift and HTTP endpoints. It isn't a job queue for EC2 workers." },
+    { task: "2.1", f: "f7", game: "Order intake", flip: true,
+      stem: "When an order is placed, three separate systems (inventory, email and analytics) must each process it on their own. Any one of them can be offline for an hour without missing orders.",
+      opts: ["Publish to an SNS topic with one SQS queue per system subscribed to it", "Send every order to a single SQS queue that all three systems poll", "Publish to an SNS topic with each system's HTTPS endpoint subscribed", "Have checkout call each system's API in turn"],
+      why: "This is the fan-out pattern. SNS copies each order to every subscribed queue, and each queue holds its copy until that system is back.",
+      not: "With a single queue, each message goes to only one consumer, so the three systems would split the orders between them. HTTPS subscriptions give up after their retries. Calling each API in turn couples checkout to all three systems." },
+    { task: "4.2 · 2.2", f: "f4", game: "Spot capacity reclaimed",
+      stem: "A web application needs 6 instances all day and spikes unpredictably to 20. It must stay available during spikes. Which option is the most cost-effective?",
+      opts: ["An Auto Scaling group with a base of 6 On-Demand instances covered by a Compute Savings Plan, and Spot Instances above the base", "An Auto Scaling group of Spot Instances only", "Buy 20 Reserved Instances", "An Auto Scaling group of On-Demand Instances only"],
+      why: "Commit discounts on the steady base, and use Spot for the spikes. If Spot capacity is reclaimed (with a two-minute warning), the base keeps serving.",
+      not: "All Spot can lose most of its capacity at once. Twenty Reserved Instances pay for idle capacity most of the day. All On-Demand works but costs more." },
+    { task: "4.1", f: "f5", game: "Regulator on the phone", flip: true,
+      stem: "A law firm must keep closed case files for 10 years. They are almost never read, and when a regulator asks for one the firm has three working days to send it. Which storage is the lowest cost?",
+      opts: ["S3 Glacier Deep Archive", "S3 Glacier Instant Retrieval", "S3 Glacier Flexible Retrieval", "S3 Standard-IA"],
+      why: "Deep Archive standard retrievals finish within 12 hours and bulk within 48 hours. Both fit easily inside three days, and Deep Archive is the cheapest storage class.",
+      not: "In the game the deadline was two hours, so Deep Archive failed. Here the deadline is three days, so the faster classes cost more for no benefit. Read the deadline before choosing." },
+    { task: "3.3", f: "f6", game: "Database", flip: true,
+      stem: "At month end, reporting queries slow down the primary Amazon RDS for PostgreSQL instance. Reports can be a few seconds out of date. Which option takes the load off the primary with the least change?",
+      opts: ["Create a read replica and point the reporting tool at it", "Convert the instance to Multi-AZ with one standby", "Put Amazon ElastiCache in front of the database", "Move the reports into a Lambda function"],
+      why: "Read replicas exist to scale reads. A few seconds of asynchronous lag is fine for reports.",
+      not: "The standby in a Multi-AZ instance deployment doesn't serve reads. It exists for failover. ElastiCache needs application changes and suits repeated lookups more than ad hoc reports. Lambda still queries the same primary." },
+    { task: "3.4 · 1.2", f: "f3", game: "Seat map & images",
+      stem: "Product images are in a private S3 bucket in us-east-1. Users in Europe and Asia say pages load slowly. The bucket must stay private.",
+      opts: ["Create a CloudFront distribution with the bucket as its origin and origin access control", "Enable S3 Transfer Acceleration on the bucket", "Replicate the bucket to Asia and Europe and use Route 53 latency routing", "Put AWS Global Accelerator in front of the bucket"],
+      why: "CloudFront caches the images at edge locations close to users. Origin access control lets only CloudFront read from the private bucket.",
+      not: "Transfer Acceleration speeds up long-distance transfers to and from the bucket, but it doesn't cache anything. Replication plus routing costs more to run. Global Accelerator endpoints are load balancers, EC2 instances and Elastic IPs, not S3 buckets." }
+  ];
+  // shuffle options per load so the answer isn't always in the same place
+  function shuffled(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  let answered = 0, right = 0;
+  function render() {
+    answered = 0; right = 0; document.getElementById("end").hidden = true;
+    document.getElementById("qs").innerHTML = Q.map((q, i) => {
+      const order = shuffled(q.opts.length);
+      return `<article class="sketch q" id="q${i}">
+        <div class="eyebrow">Question ${i + 1} · <span class="tag">Task ${q.task}</span>${q.flip ? ' · <span class="tag" style="background:#fff3b0">flips the game</span>' : ""}</div>
+        <p class="stem">${q.stem}</p>
+        ${order.map(k => `<label data-k="${k}"><input type="radio" name="q${i}" value="${k}"><span>${q.opts[k]}</span></label>`).join("")}
+        <div class="why"><p><strong>${q.opts[0]}.</strong> ${q.why}</p><p class="small"><strong>Why not the others:</strong> ${q.not}</p>
+          <p class="small">In the game: <em>${q.game}</em> · <a href="${HB + q.f}" target="_blank" rel="noopener">Handbook ${FLOOR[q.f]} ↗</a></p></div>
+      </article>`;
+    }).join("");
+    document.querySelectorAll(".q input").forEach(inp => inp.addEventListener("change", () => {
+      const art = inp.closest(".q"); if (art.classList.contains("done")) return;
+      const ok = inp.value === "0";
+      art.classList.add("done"); if (!ok) art.classList.add("wrong");
+      art.querySelectorAll("label").forEach(l => { l.querySelector("input").disabled = true; if (l.dataset.k === "0") l.classList.add("ok"); else if (l.contains(inp)) l.classList.add("bad"); });
+      answered++; if (ok) right++;
+      document.getElementById("score").textContent = `${right} right · ${answered} / ${Q.length} answered`;
+      if (answered === Q.length) {
+        const e = document.getElementById("end"); e.hidden = false;
+        document.getElementById("endH").textContent = `${right} / ${Q.length}`;
+        document.getElementById("endP").textContent = right >= 6 ? "The rules carried over to new clients. Try a harder night next." : "Replay the night pages you missed, then try these again. The order changes each time.";
+      }
+    }));
+    document.getElementById("score").textContent = `0 / ${Q.length} answered`;
+  }
+  document.getElementById("reset").onclick = () => { render(); scrollTo(0, 0); };
+  render();
+})();
+</script>
+</body>
+</html>
