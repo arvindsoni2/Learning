@@ -335,6 +335,16 @@ footer { font-size: .85rem; color: var(--ink-soft); }
 .mnem .w b { font-family: var(--display); font-size: 1.15rem; }
 .mnem .w span { font-size: .8rem; color: var(--ink-soft); }
 .mnem .w.x { background: var(--peach); } .mnem .w.d { background: var(--lilac); } .mnem .w.v { background: var(--mint); }
+/* Memory tricks */
+.trick { background: var(--mint); border-style: dashed; box-shadow: 3px 3px 0 var(--ink); gap: 4px; scroll-margin-top: 64px; }
+.trick-k { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+.trick-k::before { content: "\2726  "; }
+.trick-h { font-family: var(--display); font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.25; }
+.trick-h u { text-decoration: none; color: var(--coral); font-weight: 700; }
+.trick .small { color: var(--ink); }
+.tricks-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tricks-all > div { display: grid; gap: 6px; align-content: start; }
+.trick-from { font-size: .84rem; font-weight: 600; color: var(--violet); }
 @media (max-width: 640px) { .strip { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
 @media (max-width: 380px) { .strip { grid-template-columns: 1fr; } }
 /* Mock extras */
@@ -407,7 +417,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <a class="floor" href="#f2" style="--zone:#6c4ab6"><span class="num">2</span><span class="name">Early Britain<small>Stone, Bronze and Iron Ages · The Romans · Anglo-Saxons · Vikings · The Norman Conquest</small></span><span class="go" aria-hidden="true">›</span></a>
     <a class="floor" href="#f1" style="--zone:#1b998b"><span class="num">1</span><span class="name">The test, values and the UK<small>How the test works · Values and principles · Becoming a citizen · What is the UK?</small></span><span class="go" aria-hidden="true">›</span></a>
     <div class="ground"></div>
-    <a class="basement" href="#kit"><span class="num">B</span><span class="name">Revision kit<small>Mind maps of the whole book and the four nations · Master timeline with hide-the-dates mode · Numbers to know · Commonly confused pairs · Two-week plan · Test-day checklist</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="basement" href="#kit"><span class="num">B</span><span class="name">Revision kit<small>Mind maps of the whole book and the four nations · Master timeline with hide-the-dates mode · Numbers to know · Memory tricks · Commonly confused pairs · Two-week plan · Test-day checklist</small></span><span class="go" aria-hidden="true">›</span></a>
   </nav>
 </section>
 <section class="sketch">
@@ -472,6 +482,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <span class="k">"Which statement is correct?"</span><span class="ar">→</span><span class="a">Two near-identical sentences; spot the one swapped detail</span></div>
   </div>
   <div class="hvt"><b>Handbook vs today ·</b> From 1 January 2027, an expired Biometric Residence Permit (BRP) can no longer be used as ID to book. If you have an eVisa, book with a share code.</div>
+  <div class="sketch trick" id="t-c1-1">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">Everything is three-quarters</p>
+    <p class="small">45 minutes is ¾ of an hour, and 18 out of 24 is ¾ of the questions. So: 24 questions, 45 minutes, 18 to pass.</p>
+  </div>
 </article>
 
 <article class="chapter" id="c1-2">
@@ -489,6 +504,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="sketch"><div id="f1-values"></div></div>
   <div class="mvr"><div class="mvr-row"><div class="myth">"Tolerance" means everyone must share the same beliefs.</div><div class="arrow" aria-hidden="true">→</div><div class="real">It means accepting people whose faiths and beliefs differ from yours. Freedom of belief and religion is one of the freedoms.</div></div></div>
   <div class="sketch lens"><h4>Spot the impostor</h4><ul><li>Distractors sound pleasant but aren't on the lists: "a right to free housing", "loyalty to a political party", "the right to vote at 16 everywhere".</li><li>"Look after the area you live in and the environment" is a responsibility, not a freedom.</li></ul></div>
+  <div class="sketch trick" id="t-c1-2">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>D</u>on't <u>R</u>ush, <u>L</u>et's <u>T</u>ake <u>P</u>art</p>
+    <p class="small">The five principles in order: Democracy · the Rule of law · individual Liberty · Tolerance of other faiths and beliefs · Participation in community life.</p>
+  </div>
 </article>
 
 <article class="chapter" id="c1-3">
@@ -596,6 +616,12 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <li>All four, in order: Romans, Anglo-Saxons, Vikings, Normans. A common question asks you to put them in sequence.</li>
   </ol>
 </section>
+
+<div class="sketch trick" id="t-f2" data-where="Waves of arrivals">
+  <div class="trick-k">Memory trick</div>
+  <p class="trick-h"><u>R</u>eally <u>A</u>nnoying <u>V</u>isitors, <u>N</u>onstop</p>
+  <p class="small">Who came, in order: Romans (AD 43) · Anglo-Saxons (from the 400s) · Vikings (789) · Normans (1066).</p>
+</div>
 
 <article class="chapter" id="c2-1">
   <div class="eyebrow">Chapter 2.1</div>
@@ -755,6 +781,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <div class="panel"><b>Into towns</b><span>People left the countryside; towns and a new middle class grew.</span></div>
   </div>
   <div class="sketch lens"><h4>The Black Death in one line</h4><p>1348 · one third of England's population · labour shortage · higher wages · rise of the gentry. In Ireland, the area controlled by the English got smaller.</p></div>
+  <div class="sketch trick" id="t-c3-2">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">Thirteen forty-eight, one in three met their fate</p>
+    <p class="small">1348: the Black Death killed about a third of England's population.</p>
+  </div>
 </article>
 
 <article class="chapter" id="c3-3">
@@ -778,6 +809,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">Magna Carta gave everyone the vote.</div><div class="arrow" aria-hidden="true">→</div><div class="real">It limited the king's power and protected the nobility's rights. Votes for ordinary people came centuries later (Floor 5).</div></div></div>
   <div class="sketch lens"><h4>Magna Carta questions</h4>
     <div class="sig"><span class="k">"Great Charter"</span><span class="ar">→</span><span class="a">Magna Carta, 1215</span><span class="k">Which king?</span><span class="ar">→</span><span class="a">King John</span><span class="k">Who made him sign?</span><span class="ar">→</span><span class="a">His noblemen</span></div>
+  </div>
+  <div class="sketch trick" id="t-c3-3">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">Both at a quarter past</p>
+    <p class="small">Read Magna Carta's 1215 as 12:15 and Agincourt's 1415 as 14:15. Same minutes, two hundred years apart.</p>
   </div>
 </article>
 
@@ -904,6 +940,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">Mary I was the Protestant daughter of Anne Boleyn.</div><div class="arrow" aria-hidden="true">→</div><div class="real">Mary I was Catherine of Aragon's daughter, and Catholic. Elizabeth I was Anne Boleyn's daughter, and Protestant.</div></div></div>
   <div class="sketch lens"><h4>Who did what for religion</h4>
     <div class="sig"><span class="k">Book of Common Prayer</span><span class="ar">→</span><span class="a">Edward VI's reign</span><span class="k">"Bloody Mary"</span><span class="ar">→</span><span class="a">Mary I, persecuted Protestants</span><span class="k">Middle way</span><span class="ar">→</span><span class="a">Elizabeth I</span></div>
+  </div>
+  <div class="sketch trick" id="t-c4-2">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">The <u>E</u>s are Protestant, the <u>M</u> in the middle is Catholic</p>
+    <p class="small">After Henry VIII broke with Rome: Edward VI (Protestant) → Mary I (Catholic) → Elizabeth I (Protestant, a middle way).</p>
   </div>
 </article>
 
@@ -1137,6 +1178,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="sketch lens"><h4>Abolition pairs</h4>
     <div class="sig"><span class="k">1807</span><span class="ar">→</span><span class="a">Slave trade abolished</span><span class="k">1833</span><span class="ar">→</span><span class="a">Emancipation Act</span><span class="k">First groups</span><span class="ar">→</span><span class="a">Quakers</span></div>
   </div>
+  <div class="sketch trick" id="t-c5-4">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>S</u>hips first, then <u>s</u>hackles</p>
+    <p class="small">1807: trading slaves in British ships is banned. 1833: slavery itself is abolished across the Empire.</p>
+  </div>
 </article>
 
 <article class="chapter" id="c5-5">
@@ -1165,6 +1211,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">The Union Flag includes the Welsh dragon.</div><div class="arrow" aria-hidden="true">→</div><div class="real">Wales isn't on it, because Wales was already united with England. The Welsh flag is a red dragon on white and green.</div></div></div>
   <div class="sketch lens"><h4>Flag facts</h4>
     <div class="sig"><span class="k">St George</span><span class="ar">→</span><span class="a">Red cross on white (England)</span><span class="k">St Andrew</span><span class="ar">→</span><span class="a">Diagonal white cross on blue (Scotland)</span><span class="k">St Patrick</span><span class="ar">→</span><span class="a">Diagonal red cross on white (Ireland)</span><span class="k">1801</span><span class="ar">→</span><span class="a">Union with Ireland; flag in today's form</span></div>
+  </div>
+  <div class="sketch trick" id="t-c5-5">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>N</u>elson goes with the <u>N</u>avy, <u>W</u>ellington with <u>W</u>aterloo</p>
+    <p class="small">Trafalgar, 1805: Nelson's fleet wins at sea. Waterloo, 1815: Wellington beats Napoleon on land. Sea first, then land.</p>
   </div>
 </article>
 
@@ -1251,6 +1302,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">The First World War ended on 11 November 1914.</div><div class="arrow" aria-hidden="true">→</div><div class="real">It began in 1914 and ended at 11am on 11 November 1918. That moment is remembered each year on Remembrance Day (Floor 7).</div></div></div>
   <div class="sketch lens"><h4>WWI numbers</h4>
     <div class="sig"><span class="k">1914</span><span class="ar">→</span><span class="a">War begins after Franz Ferdinand's assassination</span><span class="k">July 1916</span><span class="ar">→</span><span class="a">Somme: 60,000 British casualties on day one</span><span class="k">11 · 11 · 1918</span><span class="ar">→</span><span class="a">War ends at 11am</span></div>
+  </div>
+  <div class="sketch trick" id="t-c6-1">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">The eleventh hour of the eleventh day of the eleventh month</p>
+    <p class="small">The First World War ended at 11am on 11 November 1918.</p>
   </div>
 </article>
 
@@ -1347,6 +1403,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">Beveridge founded the NHS.</div><div class="arrow" aria-hidden="true">→</div><div class="real">Beveridge wrote the report. Aneurin Bevan, as Minister for Health, created the NHS in 1948. Attlee was PM.</div></div></div>
   <div class="sketch lens"><h4>Who did what, 1942–1948</h4>
     <div class="sig"><span class="k">1942 report</span><span class="ar">→</span><span class="a">Beveridge</span><span class="k">1944 Education Act</span><span class="ar">→</span><span class="a">R A Butler</span><span class="k">1945 PM</span><span class="ar">→</span><span class="a">Attlee (Labour)</span><span class="k">1948 NHS</span><span class="ar">→</span><span class="a">Bevan</span></div>
+  </div>
+  <div class="sketch trick" id="t-c6-5">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>B</u>, <u>B</u>, <u>B</u> in date order: plan, schools, NHS</p>
+    <p class="small">Beveridge wrote the plan (1942) · Butler brought free secondary education (1944) · Bevan created the NHS (1948). The Prime Minister was Attlee.</p>
   </div>
 </article>
 
@@ -1487,7 +1548,12 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <div class="card"><b class="t">St George · 23 April</b>England</div>
     <div class="card sky"><b class="t">St Andrew · 30 November</b>Scotland</div>
   </div>
-  <p class="small">Only Scotland and Northern Ireland have their patron saint's day as an official holiday (in Scotland not all businesses close). Memory hook, in calendar order: David and Patrick in March (1st, 17th), George in April (23rd), Andrew waits until the end of November (30th).</p>
+  <p class="small">Only Scotland and Northern Ireland have their patron saint's day as an official holiday (in Scotland not all businesses close).</p>
+  <div class="sketch trick" id="t-c7-3">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>D</u>avid and <u>P</u>atrick in March, <u>G</u>eorge in April, <u>A</u>ndrew waits for November</p>
+    <p class="small">1 March · 17 March · 23 April · 30 November. Only Scotland and Northern Ireland get the day off: the same two nations that print their own banknotes.</p>
+  </div>
   <div class="tag">Picture it: the year at a glance</div>
   <div class="months" id="f7-months"></div>
   <p class="small"><span class="dt" style="border-color:#1b998b">tradition</span> <span class="dt" style="border-color:#6c4ab6">religious</span> <span class="dt" style="border-color:#e4572e">saint's day</span></p>
@@ -1632,6 +1698,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="tag">Try it: composer and work</div>
   <div class="sketch"><div id="f8-music"></div></div>
   <div class="sketch lens"><h4>Easy to swap</h4><ul><li>Holst wrote <i>The Planets</i>; Elgar wrote <i>Pomp and Circumstance</i>; Handel wrote <i>Water Music</i> and <i>Messiah</i>.</li><li>Britten founded the Aldeburgh festival; the Proms are at the Royal Albert Hall.</li></ul></div>
+  <div class="sketch trick" id="t-c8-1">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>H</u>olst → the <u>H</u>eavens</p>
+    <p class="small">Holst wrote <i>The Planets</i>. Elgar wrote the <i>Pomp and Circumstance Marches</i>, sung at the Last Night of the Proms.</p>
+  </div>
 </article>
 
 <article class="chapter" id="c8-2">
@@ -1671,6 +1742,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="sketch lens"><h4>Artist to style</h4>
     <div class="sig"><span class="k">Landscapes, light</span><span class="ar">→</span><span class="a">J M W Turner</span><span class="k">Dedham Vale</span><span class="ar">→</span><span class="a">John Constable</span><span class="k">Large bronze sculptures</span><span class="ar">→</span><span class="a">Henry Moore</span><span class="k">Pop art</span><span class="ar">→</span><span class="a">David Hockney</span></div>
   </div>
+  <div class="sketch trick" id="t-c8-3">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>C</u>onstable painted the <u>C</u>ountryside, <u>G</u>ainsborough painted the <u>G</u>entry</p>
+    <p class="small">Constable: landscapes such as Dedham Vale. Gainsborough: portraits. Turner: landscapes full of light.</p>
+  </div>
 </article>
 
 <article class="chapter" id="c8-4">
@@ -1693,6 +1769,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">Sir Christopher Wren designed the Houses of Parliament.</div><div class="arrow" aria-hidden="true">→</div><div class="real">Wren designed St Paul's Cathedral after the Great Fire. The Houses of Parliament are a 19th-century Gothic revival building.</div></div></div>
   <div class="sketch lens"><h4>Builder to building</h4>
     <div class="sig"><span class="k">St Paul's</span><span class="ar">→</span><span class="a">Wren</span><span class="k">Cenotaph</span><span class="ar">→</span><span class="a">Lutyens</span><span class="k">Dumfries House</span><span class="ar">→</span><span class="a">Robert Adam</span><span class="k">Queen's House, Greenwich</span><span class="ar">→</span><span class="a">Inigo Jones</span></div>
+  </div>
+  <div class="sketch trick" id="t-c8-4">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">A <u>wren</u> nests on the dome of St Paul's</p>
+    <p class="small">Sir Christopher Wren designed the new St Paul's Cathedral after the Great Fire of 1666.</p>
   </div>
 </article>
 
@@ -1941,6 +2022,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="sketch lens"><h4>The 129 / 60 / 108 trio</h4>
     <div class="sig"><span class="k">MSPs</span><span class="ar">→</span><span class="a">Scotland, 129</span><span class="k">AMs</span><span class="ar">→</span><span class="a">Wales, 60 (handbook)</span><span class="k">MLAs</span><span class="ar">→</span><span class="a">Northern Ireland, 108 (handbook)</span><span class="k">Voting system</span><span class="ar">→</span><span class="a">Proportional representation in all three</span></div>
   </div>
+  <div class="sketch trick" id="t-c9-5">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">Biggest to smallest spells <u>S</u>-<u>N</u>-<u>W</u>: SNoW</p>
+    <p class="small">Scotland 129 MSPs · Northern Ireland 108 MLAs · Wales 60 AMs (handbook figures).</p>
+  </div>
 </article>
 
 <article class="chapter" id="c9-6">
@@ -2051,6 +2137,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <div class="sig"><span class="k">Criminal</span><span class="ar">→</span><span class="a">Carrying a weapon, drug crime, racial crime, selling tobacco to under-18s, smoking in enclosed public places, buying alcohol for under-18s, drinking in some public places</span>
     <span class="k">Civil</span><span class="ar">→</span><span class="a">Housing, employment (e.g. unfair dismissal), consumer rights (faulty goods), unpaid debt</span></div>
   </div>
+  <div class="sketch trick" id="t-c10-1">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h"><u>Cr</u>iminal goes to the <u>Cr</u>own, <u>c</u>ivil to the <u>C</u>ounty</p>
+    <p class="small">Serious crimes are tried in the Crown Court (minor ones by magistrates). Disputes over money, housing, jobs or faulty goods go to the County Court (the Sheriff Court in Scotland).</p>
+  </div>
 </article>
 
 <article class="chapter" id="c10-2">
@@ -2084,6 +2175,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">Magistrates in England and Wales are paid, legally qualified judges.</div><div class="arrow" aria-hidden="true">→</div><div class="real">Magistrates (Justices of the Peace) are usually unpaid volunteers without legal qualifications. In Northern Ireland, District Judges (legally qualified and paid) hear these cases.</div></div></div>
   <div class="sketch lens"><h4>Juries</h4>
     <div class="sig"><span class="k">England, Wales, NI</span><span class="ar">→</span><span class="a">Jury of 12 in the Crown Court</span><span class="k">Scotland</span><span class="ar">→</span><span class="a">Jury of 15</span><span class="k">Judges</span><span class="ar">→</span><span class="a">Independent of government; decide the law and sentence</span></div>
+  </div>
+  <div class="sketch trick" id="t-c10-3">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">The <u>S</u> in Scotland looks like a <u>5</u>: a jury of 1<u>5</u></p>
+    <p class="small">England, Wales and Northern Ireland: 12 jurors. Scotland: 15.</p>
   </div>
 </article>
 
@@ -2122,6 +2218,11 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="mvr"><div class="mvr-row"><div class="myth">National Insurance only pays for unemployment benefit.</div><div class="arrow" aria-hidden="true">→</div><div class="real">It funds state benefits and services including the State Pension and the NHS.</div></div></div>
   <div class="sketch lens"><h4>Driving numbers</h4>
     <div class="sig"><span class="k">17</span><span class="ar">→</span><span class="a">Minimum age for a car</span><span class="k">70</span><span class="ar">→</span><span class="a">Licence valid until; then every 3 years</span><span class="k">3 years</span><span class="ar">→</span><span class="a">Age when a car needs an MOT</span></div>
+  </div>
+  <div class="sketch trick" id="t-c10-5">
+    <div class="trick-k">Memory trick</div>
+    <p class="trick-h">Learn at 1<u>7</u>, renew at <u>7</u>0</p>
+    <p class="small">The 7 jumps to the front: you can drive from 17, and a full licence lasts until 70, then is renewed every 3 years.</p>
   </div>
 </article>
 
@@ -2204,7 +2305,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="eyebrow">Basement · revision</div>
   <h2>Revision kit</h2>
   <p>Everything that's easy to forget, in one place: the whole book and the four nations as mind maps, every date on a single timeline you can test yourself on, the numbers to know, the pairs people mix up, a "who am I?" drill, a two-week plan and a test-day checklist.</p>
-  <div class="chips"><button type="button" class="chip" data-goto="k-map">Mind map: whole book</button><button type="button" class="chip" data-goto="k-tl">Master timeline</button><button type="button" class="chip" data-goto="k-num">Numbers to know</button><button type="button" class="chip" data-goto="k-pairs">Confused pairs</button><button type="button" class="chip" data-goto="k-nations">Four nations map</button><button type="button" class="chip" data-goto="k-who">Who am I?</button><button type="button" class="chip" data-goto="k-plan">Two-week plan</button><button type="button" class="chip" data-goto="k-day">Test day</button></div>
+  <div class="chips"><button type="button" class="chip" data-goto="k-map">Mind map: whole book</button><button type="button" class="chip" data-goto="k-tl">Master timeline</button><button type="button" class="chip" data-goto="k-num">Numbers to know</button><button type="button" class="chip" data-goto="k-tricks">Memory tricks</button><button type="button" class="chip" data-goto="k-pairs">Confused pairs</button><button type="button" class="chip" data-goto="k-nations">Four nations map</button><button type="button" class="chip" data-goto="k-who">Who am I?</button><button type="button" class="chip" data-goto="k-plan">Two-week plan</button><button type="button" class="chip" data-goto="k-day">Test day</button></div>
 </header>
 
 <section class="sketch mm" id="k-map" style="scroll-margin-top:64px">
@@ -2282,6 +2383,12 @@ footer { font-size: .85rem; color: var(--ink-soft); }
 <section class="sketch" id="k-num" style="scroll-margin-top:64px">
   <h3>Numbers to know</h3>
   <div class="cards" id="kit-nums"></div>
+</section>
+
+<section class="sketch" id="k-tricks" style="scroll-margin-top:64px">
+  <h3>Memory tricks</h3>
+  <p class="small">Every memory trick in the book, in floor order. Before reading the line under a trick, say what it stands for. Tap the floor label to go to its chapter.</p>
+  <div class="tricks-all"></div>
 </section>
 
 <section class="sketch" id="k-pairs" style="scroll-margin-top:64px">
@@ -3196,6 +3303,31 @@ const H = (() => {
   const cnt = [1, 2, 3, 4].map(d => BANK.filter(q => q[0] === d).length);
   H.bars(document.getElementById("home-bank"), D.map((n, k) => ({ l: n, v: cnt[k], t: String(cnt[k]) })));
   window.__bankSize = BANK.length;
+})();
+</script>
+<script>
+(() => {
+  /* ---------- Memory tricks: copy every trick on the floors into the revision kit ---------- */
+  const box = H.$("#k-tricks .tricks-all");
+  if (!box) return;
+  H.$$(".view:not(#kit) .trick").forEach(t => {
+    const view = t.closest(".view"), ch = t.closest(".chapter");
+    const floor = "Floor " + view.id.slice(1);
+    const where = t.dataset.where || (ch ? `${H.$(".eyebrow", ch).textContent.replace("Chapter ", "")} ${H.$("h3", ch).textContent}` : "");
+    const item = document.createElement("div");
+    const a = document.createElement("a");
+    a.href = "#" + view.id; a.className = "trick-from";
+    item.appendChild(a); box.appendChild(item);
+    a.textContent = `${floor} · ${where}`;
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      const go = () => requestAnimationFrame(() => t.scrollIntoView({ block: "start" }));
+      if (location.hash === "#" + view.id) go(); else { window.addEventListener("hashchange", go, { once: true }); location.hash = view.id; }
+    });
+    const copy = t.cloneNode(true);
+    copy.removeAttribute("id");
+    item.appendChild(copy);
+  });
 })();
 </script>
 <script>
