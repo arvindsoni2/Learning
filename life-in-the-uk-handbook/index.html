@@ -74,6 +74,34 @@ textarea, input[type=text], select { font: 1rem var(--body); padding: 8px 10px; 
 .topbar .in { max-width: 980px; margin: 0 auto; padding: 8px 18px; display: flex; gap: 10px; align-items: center; }
 .topbar .brand { font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .topbar select { width: auto; min-width: 0; flex: 1; max-width: 360px; margin-left: auto; padding: 4px 8px; font-size: .9rem; }
+/* Search */
+.search-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.search-dlg { width: min(720px, calc(100vw - 24px)); max-height: min(82vh, 760px); margin: 8vh auto auto; padding: 0; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); background: var(--paper); color: var(--ink); overflow: hidden; }
+.search-dlg[open] { display: flex; flex-direction: column; }
+.search-dlg::backdrop { background: rgba(27, 42, 74, .45); }
+.search-head { display: flex; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 2px solid var(--ink); background: var(--card); }
+.search-head input { flex: 1; min-width: 0; font-size: 1.05rem; padding: 8px 10px; }
+#search-hint { padding: 10px 16px 0; margin: 0; }
+.search-res { overflow-y: auto; padding: 6px 16px 18px; display: grid; gap: 12px; align-content: start; }
+.search-sum { margin: 6px 0 0; }
+.search-topic { background: var(--lemon); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; margin-top: 8px; }
+.search-topic b { font-family: var(--display); font-size: 1.2rem; }
+.search-kicker { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.search-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.search-chips .chip { text-decoration: none; }
+.search-floor h4 { font-family: var(--display); font-size: 1.05rem; margin: 4px 0 6px; color: var(--violet); }
+.search-floor ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.search-floor li { max-width: none; }
+.search-hit-link { display: grid; gap: 2px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; }
+.search-hit-link:hover, .search-hit-link:focus-visible { background: var(--marker); }
+.search-where { font-weight: 700; font-size: .9rem; }
+.search-snip { font-size: .86rem; line-height: 1.4; color: var(--ink-soft); }
+.search-snip mark, ::highlight(search-hit) { background: var(--marker); color: inherit; }
+.search-more { margin-top: 6px; font-size: .84rem; padding: 3px 10px; }
+.search-hit { animation: searchflash 2.6s ease-out; }
+@keyframes searchflash { 0%, 35% { box-shadow: 0 0 0 6px var(--marker); background-color: var(--marker); } 100% { box-shadow: 0 0 0 6px transparent; } }
+@media (max-width: 560px) { .topbar .in { gap: 6px; padding: 8px 12px; } .topbar .brand { font-size: 1rem; } .search-btn span { display: none; } .search-btn { padding: 5px 9px; } .search-dlg { margin-top: 10px; max-height: calc(100vh - 20px); } }
 
 /* Views */
 .view { display: none; }
@@ -402,7 +430,19 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <a class="brand" href="#home">Life in the UK Handbook</a>
   <label for="jump" class="eyebrow" style="position:absolute;left:-9999px;">Go to floor</label>
   <select id="jump" aria-label="Go to floor"><option value="home">The building</option><option value="f1">Floor 1: The test, values and the UK</option><option value="f2">Floor 2: Early Britain</option><option value="f3">Floor 3: The Middle Ages</option><option value="f4">Floor 4: Tudors and Stuarts</option><option value="f5">Floor 5: A global power</option><option value="f6">Floor 6: The 20th century</option><option value="f7">Floor 7: Modern society</option><option value="f8">Floor 8: Arts and culture</option><option value="f9">Floor 9: Government and democracy</option><option value="f10">Floor 10: The law and your role</option><option value="kit">Basement: Revision kit</option><option value="mock">Roof: Mock test</option></select>
+  <button type="button" class="search-btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="Search (press /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Search</span></button>
 </div></div>
+<dialog id="search-dlg" class="search-dlg" aria-labelledby="search-title">
+  <form id="search-form" class="search-head" role="search">
+    <h2 id="search-title" class="sr-only">Search the handbook</h2>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <input id="search-q" type="search" placeholder="A topic, person, place or date" autocomplete="off" spellcheck="false" aria-label="Search the handbook" aria-controls="search-res" aria-describedby="search-hint">
+    <button type="button" id="search-close" aria-label="Close search">Close</button>
+  </form>
+  <p class="small" id="search-hint">Try <b>Great Depression</b>, <b>Churchil</b> (typos are fine), <b>WW2</b>, <b>1066</b> or <b>1940s</b>. Press Enter to go to the top result.</p>
+  <div id="search-res" class="search-res"></div>
+</dialog>
+
 <div class="wrap">
 <section class="view" id="home" data-title="">
 <header style="display:grid;gap:10px;">
@@ -4013,6 +4053,572 @@ const H = (() => {
     open(0);
   }
   Object.keys(B).forEach(k => drill(k, B[k]));
+})();
+</script>
+<script>
+/* ---------- Search: full text of floors 1–10, a keyword list, typo tolerance and dates ---------- */
+(() => {
+  /* Keyword list: "Index entry|text to look for|other words people might type". Text ending in * matches as a prefix;
+     text starting with a capital matches case-sensitively. The A–Z index is built from this list too. */
+  const TERMS = `
+Act of Union|Act of Union|union of england and scotland, 1707
+Agincourt, Battle of|Agincourt|
+Alfred the Great|Alfred|king alfred
+Allotments|allotment|
+American independence|American independence|american war of independence, usa, 1776
+Anglo-Saxons|Anglo-Saxon|saxons, angles, jutes
+Anne, Queen|Queen Anne|
+Archbishop of Canterbury|Archbishop of Canterbury|
+Arkwright, Richard|Arkwright|
+Armada, Spanish|Armada|spanish armada
+Attlee, Clement|Attlee|
+Austen, Jane|Austen|pride and prejudice
+Baird, John Logie|Logie Baird|television inventor
+Bank holidays|bank holiday|
+Bannockburn, Battle of|Bannockburn|
+Bayeux Tapestry|Bayeux Tapestry|
+Beatles, The|Beatles|
+Beowulf|Beowulf|
+Berners-Lee, Sir Tim|Berners-Lee|internet, www
+Bevan, Aneurin (Nye)|Bevan|nye bevan
+Beveridge Report|Beveridge|five giants, giant evils
+Big Ben|Big Ben|elizabeth tower
+Bill of Rights (1689)|Bill of Rights|
+Black Death|Black Death|plague 1348
+Blair, Tony|Blair|new labour
+Blitz, The|Blitz|
+Boleyn, Anne|Anne Boleyn|
+Bonfire Night|Bonfire Night|guy fawkes, 5 november
+Bonnie Prince Charlie|Bonnie Prince Charlie|charles edward stuart
+Bosworth Field, Battle of|Bosworth|
+Boudicca|Boudicca|boadicea, iceni
+Boxing Day|Boxing Day|
+Boyne, Battle of the|Boyne|
+Brexit|Brexit|leaving the eu
+Britten, Benjamin|Britten|peter grimes
+Bronze Age|Bronze Age|
+Brown, Capability|Capability Brown|
+Brown, Gordon|Gordon Brown|
+Burns, Robert|Burns|auld lang syne, rabbie burns
+Butler, R A|Butler|education act 1944
+By-elections|By-election|
+Cabinet|Cabinet|secretaries of state
+Cameron, David|Cameron|coalition
+Canterbury Tales|Canterbury Tales|
+Catherine of Aragon|Catherine of Aragon|
+Cavaliers|Cavaliers|royalists
+Caxton, William|Caxton|printing press
+Cenotaph|Cenotaph|
+Census|census|
+Chancellor of the Exchequer|Chancellor|exchequer
+Charles I|Charles I|
+Charles II|Charles II|restoration king
+Chartists|Chartist|
+Chaucer, Geoffrey|Chaucer|
+Chequers|Chequers|
+Christmas|Christmas|
+Church of England|Church of England|anglican church
+Church of Scotland|Church of Scotland|presbyterian
+Churchill, Winston|Churchill|winston
+Citizenship ceremony|ceremony|oath, affirmation, pledge
+Civil law|civil law|small claims
+Civil service|civil servant|
+Civil War (1642–1649)|Civil War|english civil war, roundheads
+Commonwealth|Commonwealth|
+Constable, John|John Constable|dedham vale
+Constitution|constitution|unwritten constitution
+Council of Europe|Council of Europe|
+Council tax|council tax|
+County Court|County Court|
+Courts|court|
+Crick, Francis|Crick|dna
+Crimean War|Crimean War|florence nightingale
+Criminal law|criminal law|
+Cromwell, Oliver|Oliver Cromwell|lord protector
+Crown Court|Crown Court|
+Crown dependencies|Crown dependencies|channel islands, isle of man
+Culloden, Battle of|Culloden|
+Devolution|devolv*|devolved, holyrood, senedd, stormont
+Dickens, Charles|Dickens|oliver twist
+Diwali|Diwali|
+Domestic violence|domestic violence|
+Domesday Book|Domesday|
+Downing Street|Downing Street|number 10
+Drake, Sir Francis|Drake|
+Driving|driving|driving licence, mot, car insurance
+Dunkirk|Dunkirk|
+Easter|Easter|
+Easter Rising|Easter Rising|
+Eden Project|Eden Project|
+Edward VI|Edward VI|
+Eid|Eid|eid al-fitr, eid ul adha
+Eisteddfod|Eisteddfod|
+Elections|election|voting, general election
+Elgar, Sir Edward|Elgar|pomp and circumstance
+Elizabeth I|Elizabeth I|virgin queen
+Enlightenment|Enlightenment|scottish enlightenment
+Equality Act 2010|Equality Act|discrimination
+European Convention on Human Rights|European Convention|echr
+European Union|European Union|eu, eec, common market
+Female genital mutilation (FGM)|female genital mutilation|fgm
+First World War|First World War|ww1, wwi, world war one, world war 1, great war
+Fleming, Alexander|Fleming|penicillin
+Forced marriage|forced marriage|
+Gainsborough, Thomas|Gainsborough|
+George I|George I|hanover
+Giant's Causeway|Giant's Causeway|
+Gilbert and Sullivan|Gilbert and Sullivan|the mikado
+Glorious Revolution|Glorious Revolution|1688
+Good Friday Agreement|Good Friday Agreement|belfast agreement
+Grand National|Grand National|aintree
+Great Depression|Great Depression|slump, depression, 1929 crash, wall street crash
+Great Exhibition|Great Exhibition|crystal palace
+Great Fire of London|Great Fire|1666 fire
+Great Plague|Great Plague|1665 plague
+Gunpowder Plot|Gunpowder Plot|guy fawkes
+Habeas Corpus Act|Habeas Corpus|
+Hadrian's Wall|Hadrian*|
+Handel, George Frederick|Handel|water music, messiah
+Hastings, Battle of|Hastings|1066, norman conquest
+Henry VII|Henry VII|henry tudor
+Henry VIII|Henry VIII|six wives
+Hockney, David|Hockney|
+Holst, Gustav|Holst|the planets
+Home Rule|Home Rule|
+House of Commons|House of Commons|commons, mps, members of parliament
+House of Lords|House of Lords|lords, peers, life peers
+Human Rights Act 1998|Human Rights Act|human rights
+Hundred Years War|Hundred Years|
+Income tax|income tax|paye, tax
+Industrial Revolution|Industrial Revolution|factories, steam power
+Iron Age|Iron Age|hill forts
+Jacobites|Jacobite|
+James I and VI|James I|james vi
+James II|James II|
+Jury service|jury|juror
+King John|King John|
+Labour Party|Labour|
+Lake District|Lake District|windermere
+Last Night of the Proms|Last Night|
+Lloyd Webber, Andrew|Lloyd Webber|cats, evita, phantom
+Local government|local council|councillors, local authorities
+Loch Lomond|Loch Lomond|trossachs
+London 2012 Olympics|London 2012|olympics, paralympics
+London Eye|London Eye|
+Lutyens, Sir Edwin|Lutyens|
+Magistrates' Court|Magistrates|justice of the peace, jp
+Magna Carta|Magna Carta|great charter
+Mary I|Mary I|bloody mary
+Mary, Queen of Scots|Queen of Scots|
+Migration after 1945|migration|immigration, windrush, west indies
+Monarchy|monarch*|king, queen, royal family, head of state
+Moore, Henry|Henry Moore|
+Mothering Sunday|Mothering Sunday|mother's day
+Mousetrap, The|Mousetrap|agatha christie
+National Insurance|National Insurance|ni number
+National Parks|National Park|
+National Trust|National Trust|
+NATO|NATO|north atlantic treaty organisation
+Nelson, Admiral|Nelson|trafalgar, nelson's column
+NHS (National Health Service)|NHS|national health service, health service
+Nobel Prize|Nobel|
+Norman Conquest|Norman|normans, william the conqueror
+Northern Ireland Assembly|Northern Ireland Assembly|stormont, mla
+Oath of allegiance|oath|affirmation
+Olympic Games|Olympic|olympics
+Pankhurst, Emmeline|Pankhurst|suffragettes
+Paralympics|Paralympic|
+Parliament|Parliament|westminster
+Patron saints|patron saint|saints days
+Peasants' Revolt|Peasants|
+Pinter, Harold|Pinter|
+Police|police|pcso, pcc, chief constable
+Police and Crime Commissioners|Police and Crime Commissioner|pcc
+Pre-Raphaelites|Pre-Raphaelite|rossetti, millais
+Prime Minister|Prime Minister|pm, premier
+Proms, The|Proms|royal albert hall
+Purcell, Henry|Purcell|
+Quakers|Quaker|
+Queen Elizabeth II|Elizabeth II|diamond jubilee
+Reform Act 1832|Reform Act|
+Remembrance Day|Remembrance|poppy day, armistice day, 11 november
+Restoration|Restoration|1660
+Robert the Bruce|Robert the Bruce|
+Romans|Roman|roman empire, julius caesar, claudius
+Roundheads|Roundheads|parliamentarians
+Royal Assent|Royal Assent|
+Rugby|rugby|six nations
+Scottish Parliament|Scottish Parliament|holyrood, msp
+Second World War|Second World War|ww2, wwii, world war two, world war 2
+Senedd (Welsh Parliament)|Senedd|national assembly for wales, welsh assembly
+Shakespeare, William|Shakespeare|the bard, romeo and juliet, hamlet
+Skara Brae|Skara Brae|
+Slave trade abolition|slave trade|abolition, slavery, emancipation
+Somme, Battle of the|Somme|
+Speaker of the House of Commons|Speaker|
+St Andrew's Day|St Andrew|30 november
+St David's Day|St David|1 march
+St George's Day|St George|23 april
+St Patrick's Day|St Patrick|17 march
+St Paul's Cathedral|St Paul's|
+Stone Age|Stone Age|
+Stonehenge|Stonehenge|
+Suffragettes|Suffragette|votes for women, women's vote
+Sutton Hoo|Sutton Hoo|
+Thatcher, Margaret|Thatcher|iron lady
+Tower of London|Tower of London|beefeaters
+Trafalgar, Battle of|Trafalgar|
+Tudors|Tudor|tudor rose
+Turing, Alan|Turing|enigma, computer
+Turner, J M W|Turner|turner prize
+Union Flag|Union Flag|union jack, flag
+United Nations|United Nations|un, security council
+Victoria, Queen|Victoria|victorian
+Vikings|Viking|danes, danelaw
+Voting|vot*|voting age, polling station, electoral register
+Walpole, Sir Robert|Walpole|first prime minister
+Wars of the Roses|Wars of the Roses|lancaster, york
+Waterloo, Battle of|Waterloo|wellington, napoleon
+Watt, James|James Watt|steam engine
+Welfare state|welfare state|benefits
+Wellington, Duke of|Wellington|
+Westminster Abbey|Westminster Abbey|poets' corner
+Whittle, Sir Frank|Whittle|jet engine
+Wilberforce, William|Wilberforce|
+William and Mary|William and Mary|william of orange
+Wimbledon|Wimbledon|tennis
+Wordsworth, William|Wordsworth|daffodils poem
+Wren, Sir Christopher|Wren|
+`.trim().split("\n").map(line => {
+    const [t, q, a] = line.split("|");
+    return { t, q: q || t, aliases: (a || "").split(",").map(s => s.trim()).filter(Boolean) };
+  });
+
+  const STOP = new Set("a an the of in on at to and or for by with from is are was were be been what when where who whom which why how did does do about into than that this these those it its as floor chapter".split(" "));
+  const INLINE = new Set(["B", "I", "EM", "STRONG", "SMALL", "SPAN", "A", "U", "MARK", "SUP", "SUB", "ABBR", "CODE", "Q", "S", "tspan"]);
+  const BLOCKISH = ".t, .lbl, .trick-h, dt, th, h1, h2, h3, h4, h5";
+  const SKIP = ".quiz, .drill, .qq, script, style, button, select, option, textarea, [aria-hidden='true'], [hidden], .eyebrow, .dt, .trick-k";
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").toLowerCase();
+  const tokens = s => (norm(s).replace(/'s\b/g, "").match(/[a-z0-9]+/g) || []);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  let IDX = null;
+  function build() {
+    if (IDX) return IDX;
+    const blocks = [], vocab = new Map(), byEl = new Map();
+    H.$$(".view").filter(v => /^f\d+$/.test(v.id)).forEach(view => {
+      /* Practice-bank sections are questions, not answers: leave them out */
+      const skipSecs = H.$$("section", view).filter(s => { const h = s.querySelector("h3"); return h && /^Practice bank/.test(h.textContent.trim()); });
+      const w = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) {
+        const txt = n.textContent;
+        if (!/[A-Za-z0-9]/.test(txt)) continue;
+        let el = n.parentElement;
+        if (!el || el.closest(SKIP) || skipSecs.some(s => s.contains(el))) continue;
+        while (el !== view && INLINE.has(el.tagName) && !el.matches(BLOCKISH)) el = el.parentElement;
+        let b = byEl.get(el);
+        if (!b) {
+          const ch = el.closest(".chapter");
+          const summary = !!el.closest(".cheat, .mm");
+          const w8 = el.matches("h2, h3") ? 3 : el.matches(BLOCKISH) ? 2 : 1;
+          b = { el, view, ch, parts: [], w: summary ? w8 * .6 : w8 };
+          byEl.set(el, b); blocks.push(b);
+        }
+        b.parts.push(txt);
+      }
+    });
+    blocks.forEach((b, i) => {
+      b.text = b.parts.join(" ").replace(/\s+/g, " ").trim();
+      delete b.parts;
+      b.norm = norm(b.text);
+      b.toks = new Set(tokens(b.text));
+      b.toks.forEach(t => { if (!vocab.has(t)) vocab.set(t, []); vocab.get(t).push(i); });
+      b.years = (b.text.match(/\b\d{3,4}\b/g) || []).map(Number);
+    });
+    IDX = { blocks, vocab, words: [...vocab.keys()] };
+    return IDX;
+  }
+
+  /* Damerau–Levenshtein distance, giving up early past max */
+  function dist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    const d = [];
+    for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      let rowMin = Infinity;
+      for (let j = 1; j <= b.length; j++) {
+        const c = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        rowMin = Math.min(rowMin, d[i][j]);
+      }
+      if (rowMin > max) return max + 1;
+    }
+    return d[a.length][b.length];
+  }
+
+  /* Every index word a query word could mean, with how sure we are */
+  const memo = new Map();
+  function expand(q) {
+    if (memo.has(q)) return memo.get(q);
+    const out = new Map();
+    const { vocab, words } = build();
+    if (/^\d+$/.test(q)) { if (vocab.has(q)) out.set(q, 1); }
+    else {
+      if (vocab.has(q)) out.set(q, 1);
+      if (q.length >= 2) words.forEach(w => { if (w !== q && w.startsWith(q)) out.set(w, Math.max(out.get(w) || 0, q.length >= 4 ? .8 : .6)); });
+      if (q.length >= 4) {
+        const max = q.length >= 8 ? 2 : 1;
+        words.forEach(w => { if (!out.has(w) && !/^\d+$/.test(w) && dist(q, w, max) <= max) out.set(w, .55); });
+      }
+    }
+    memo.set(q, out);
+    return out;
+  }
+
+  /* "1940s" → 1940–1949, "1600s" → 1600–1699, "17th century" → 1600–1699 */
+  function dateRange(qn) {
+    let m = qn.match(/^(\d{3,4})s$/);
+    if (m) { const y = +m[1]; return y % 100 === 0 ? [y, y + 99] : y % 10 === 0 ? [y, y + 9] : null; }
+    m = qn.match(/^(\d{1,2})(?:st|nd|rd|th)? century$/);
+    if (m) { const c = +m[1]; return [(c - 1) * 100, (c - 1) * 100 + 99]; }
+    return null;
+  }
+
+  function termsFor(qn) {
+    const qt = tokens(qn).join(" ");
+    if (!qt) return [];
+    const names = T => [T.t, T.q.replace(/\*$/, ""), ...T.aliases].map(s => tokens(s).join(" "));
+    const exact = TERMS.filter(T => names(T).includes(qt));
+    if (exact.length) return exact.slice(0, 3);
+    if (qt.length < 5) return [];
+    const max = qt.length >= 8 ? 2 : 1;
+    const near = TERMS.find(T => names(T).some(st => st.length >= 5 && dist(qt, st, max) <= max));
+    return near ? [near] : [];
+  }
+
+  /* Blocks that contain a keyword-list entry's text (used for topics and the A–Z index) */
+  function termRegex(q) {
+    const pre = q.endsWith("*"), body = q.replace(/\*$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]");
+    return new RegExp("(?<![A-Za-z0-9])" + body + (pre ? "" : "(?:s|es|['’]s)?(?![A-Za-z0-9])"), /^[A-Z]/.test(q) ? "" : "i");
+  }
+  function locate(q) {
+    const re = termRegex(q);
+    return build().blocks.filter(b => re.test(b.text));
+  }
+
+  function search(raw) {
+    const { blocks } = build();
+    const ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"];
+    const qn = norm(raw.trim()).replace(/\s+/g, " ")
+      .replace(/\b(henry|edward|elizabeth|charles|james|george|william|mary|richard|anne|victoria|john)\s+(?:the\s+)?(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\b/g, (m, n, w) => n + " " + (["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"].indexOf(w) + 1))
+      .replace(/\b(henry|edward|elizabeth|charles|james|george|william|mary|richard|anne|victoria|john)\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\b/g, (m, n, d) => +d >= 1 && +d <= 10 ? n + " " + ROMAN[+d] : m);
+    if (!qn) return null;
+    const range = dateRange(qn);
+    if (range) {
+      const hits = blocks.filter(b => b.years.some(y => y >= range[0] && y <= range[1]))
+        .map(b => ({ b, score: b.w, words: b.years.filter(y => y >= range[0] && y <= range[1]).map(String) }));
+      return { hits, range, terms: [], loose: false };
+    }
+    const terms = termsFor(qn);
+    const term = terms[0] || null;
+    let qtoks = tokens(qn).filter(t => !STOP.has(t));
+    if (!qtoks.length) qtoks = tokens(qn);
+    /* An alias or a typo of a keyword entry ("iron lady", "WW2", "Churchil"): search for the entry itself */
+    const literal = blocks.some(b => qtoks.every(t => b.toks.has(t)));
+    if (term && !literal) {
+      const tw = tokens(term.q.replace(/\*$/, ""));
+      const tb = locate(term.q);
+      const hits = tb.map(b => ({ b, score: 5 * b.w + (b.ch ? 1 : 0), words: tw.length ? tw : [] }));
+      if (term.q.endsWith("*")) hits.forEach(h => { h.words = [...h.b.toks].filter(t => tw.some(x => t.startsWith(x))); });
+      hits.sort((a, b) => b.score - a.score);
+      return { hits, range: null, terms, loose: false };
+    }
+    const run = (toks, phrase) => {
+      const ex = toks.map(expand);
+      const found = new Map();
+      ex.forEach((m, k) => m.forEach((s, w) => build().vocab.get(w).forEach(i => {
+        let f = found.get(i); if (!f) { f = { best: new Array(toks.length).fill(0), words: new Set() }; found.set(i, f); }
+        if (s > f.best[k]) f.best[k] = s;
+        f.words.add(w);
+      })));
+      const res = [];
+      found.forEach((f, i) => {
+        const matched = f.best.filter(Boolean).length;
+        const b = blocks[i];
+        let score = f.best.reduce((a, c) => a + c, 0) * b.w;
+        if (phrase && phrase.length > 3 && b.norm.includes(phrase)) score += 3 * b.w;
+        res.push({ b, score, words: [...f.words], all: matched === toks.length, matched });
+      });
+      return res;
+    };
+    const phrase = qtoks.join(" ");
+    let res = run(qtoks, phrase);
+    let hits = res.filter(r => r.all);
+    let loose = false;
+    if (!hits.length && qtoks.length > 1) { loose = true; hits = res.filter(r => r.matched >= Math.ceil(qtoks.length / 2)); }
+    if (term) {
+      /* The keyword list knows this topic: put the places that name it first */
+      const tb = new Set(terms.flatMap(T => locate(T.q)));
+      const tw = tokens(term.q.replace(/\*$/, ""));
+      hits.forEach(h => { if (tb.has(h.b)) h.score += 5 * h.b.w; });
+      tb.forEach(b => { if (!hits.some(h => h.b === b)) hits.push({ b, score: 5 * b.w, words: tw }); });
+      loose = loose && !tb.size;
+    }
+    /* Chapter text before summaries (cheat cards, mind maps) when scores tie */
+    hits.forEach(h => { if (h.b.ch) h.score += .5; });
+    hits.sort((a, b) => b.score - a.score);
+    return { hits, range: null, terms, loose };
+  }
+
+  /* ---------- Labels and jumping ---------- */
+  const floorName = v => v.dataset.title || v.id;
+  function where(b) {
+    if (b.ch) {
+      const e = b.ch.querySelector(".eyebrow"), h = b.ch.querySelector("h3");
+      return `${e ? e.textContent.replace(/^Chapter\s*/, "") + " " : ""}${h ? h.textContent.trim() : ""}`;
+    }
+    const sec = b.el.closest("section.sketch, .floor-head");
+    const h = sec && sec.querySelector("h3, h2");
+    return h ? h.textContent.trim() : floorName(b.view);
+  }
+  function snippet(text, words) {
+    const re = words.length ? new RegExp("(?<![A-Za-z0-9])(" + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "ig") : null;
+    let start = 0;
+    if (re) { const m = re.exec(text); if (m) start = Math.max(0, m.index - 50); re.lastIndex = 0; }
+    if (start > 0) { const sp = text.indexOf(" ", start); if (sp > -1 && sp - start < 15) start = sp + 1; }
+    let s = text.slice(start, start + 160);
+    const cut = start + 160 < text.length;
+    if (cut) s = s.replace(/\s+\S*$/, "");
+    s = esc(s);
+    if (re) s = s.replace(new RegExp("(?<![A-Za-z0-9])(" + words.map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "ig"), "<mark>$1</mark>");
+    return (start > 0 ? "… " : "") + s + (cut ? " …" : "");
+  }
+
+  function go(el, words) {
+    const view = el.closest(".view");
+    const reveal = () => requestAnimationFrame(() => {
+      let d = el.closest("details"); while (d) { d.open = true; d = d.parentElement.closest("details"); }
+      const box = el.closest("svg") ? el.closest("svg").parentElement : el;
+      box.scrollIntoView({ block: "center" });
+      box.classList.remove("search-hit"); void box.offsetWidth; box.classList.add("search-hit");
+      setTimeout(() => box.classList.remove("search-hit"), 2600);
+      if (window.CSS && CSS.highlights && window.Highlight && words && words.length) {
+        const ranges = [], re = new RegExp("(?<![A-Za-z0-9])(" + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "ig");
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = tw.nextNode())) { let m; re.lastIndex = 0; while ((m = re.exec(n.textContent))) { const r = new Range(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); ranges.push(r); } }
+        CSS.highlights.set("search-hit", new Highlight(...ranges));
+        clearTimeout(go.t); go.t = setTimeout(() => CSS.highlights.delete("search-hit"), 6000);
+      }
+    });
+    if (location.hash === "#" + view.id) reveal();
+    else { window.addEventListener("hashchange", reveal, { once: true }); location.hash = view.id; }
+  }
+
+  /* ---------- The search box ---------- */
+  const dlg = H.$("#search-dlg"), input = H.$("#search-q"), out = H.$("#search-res"), hint = H.$("#search-hint");
+  const PER_FLOOR = 4;
+  function render() {
+    const r = search(input.value);
+    out.textContent = "";
+    hint.hidden = !!r;
+    if (!r) return;
+    const { hits, terms, range, loose } = r;
+    terms.forEach(term => {
+      const card = document.createElement("div");
+      card.className = "search-topic";
+      const seen = new Map();
+      locate(term.q).forEach(b => { const k = b.ch ? b.ch.id : b.view.id + where(b); if (!seen.has(k)) seen.set(k, b); });
+      card.innerHTML = `<span class="search-kicker">Topic</span><b>${esc(term.t)}</b>`;
+      const row = document.createElement("div");
+      row.className = "search-chips";
+      [...seen.values()].slice(0, 6).forEach(b => {
+        const a = document.createElement("a");
+        a.href = "#" + b.view.id; a.className = "chip";
+        a.textContent = `Floor ${b.view.id.slice(1)} · ${where(b)}`;
+        a.addEventListener("click", e => { e.preventDefault(); dlg.close(); go(b.el, tokens(term.q.replace(/\*$/, ""))); });
+        row.appendChild(a);
+      });
+      card.appendChild(row);
+      out.appendChild(card);
+    });
+    const sum = document.createElement("p");
+    sum.className = "small search-sum";
+    const floors = new Map();
+    hits.forEach(h => { if (!floors.has(h.b.view)) floors.set(h.b.view, []); floors.get(h.b.view).push(h); });
+    if (!hits.length) {
+      sum.innerHTML = `Nothing found for <b>${esc(input.value.trim())}</b>. Try fewer words, a surname, or a year like 1066.`;
+      out.appendChild(sum);
+      return;
+    }
+    const label = range ? `Dates from ${range[0]} to ${range[1]}` : loose ? "No exact match. Closest places" : "Found";
+    sum.textContent = `${label}: ${hits.length} place${hits.length === 1 ? "" : "s"} on ${floors.size} floor${floors.size === 1 ? "" : "s"}`;
+    out.appendChild(sum);
+    /* Floors in book order for dates, best match first otherwise */
+    const order = [...floors.keys()];
+    if (range) order.sort((a, b) => +a.id.slice(1) - +b.id.slice(1));
+    order.forEach(v => {
+      const list = floors.get(v);
+      if (range) list.sort((a, b) => Math.min(...a.words.map(Number)) - Math.min(...b.words.map(Number)));
+      const g = document.createElement("section");
+      g.className = "search-floor";
+      g.innerHTML = `<h4>${esc(floorName(v))}</h4>`;
+      const ul = document.createElement("ul");
+      const addItem = h => {
+        const li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + v.id; a.className = "search-hit-link";
+        a.innerHTML = `<span class="search-where">${esc(where(h.b))}</span><span class="search-snip">${snippet(h.b.text, h.words)}</span>`;
+        a.addEventListener("click", e => { e.preventDefault(); dlg.close(); go(h.b.el, h.words); });
+        li.appendChild(a); ul.appendChild(li);
+      };
+      list.slice(0, PER_FLOOR).forEach(addItem);
+      g.appendChild(ul);
+      if (list.length > PER_FLOOR) {
+        const more = document.createElement("button");
+        more.type = "button"; more.className = "search-more";
+        more.textContent = `${list.length - PER_FLOOR} more on this floor`;
+        more.addEventListener("click", () => { list.slice(PER_FLOOR).forEach(addItem); more.remove(); });
+        g.appendChild(more);
+      }
+      out.appendChild(g);
+    });
+  }
+  let t;
+  input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 120); });
+  H.$("#search-form").addEventListener("submit", e => {
+    e.preventDefault();
+    clearTimeout(t); render();
+    const first = out.querySelector("a");
+    if (first) first.click();
+  });
+  input.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); dlg.close(); } });
+  input.addEventListener("keydown", e => { if (e.key === "ArrowDown") { const f = out.querySelector("a, button"); if (f) { e.preventDefault(); f.focus(); } } });
+  out.addEventListener("keydown", e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const items = H.$$("a, button", out), i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const n = i + (e.key === "ArrowDown" ? 1 : -1);
+    if (n < 0) input.focus(); else if (items[n]) items[n].focus();
+  });
+  function open() {
+    if (dlg.open) return;
+    dlg.showModal();
+    build();
+    input.select();
+  }
+  H.$("#search-open").addEventListener("click", open);
+  H.$("#search-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener("keydown", e => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+    if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); open(); }
+  });
+
+  window.HBSearch = { terms: TERMS, locate, where, go, build };
 })();
 </script>
 </body>
