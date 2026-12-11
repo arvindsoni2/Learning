@@ -387,6 +387,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   .mm-core { margin-left: -30px; border-radius: 22px 26px 20px 28px / 26px 20px 28px 22px; padding: 14px; }
   .mm-core, .mm-b { grid-column: auto !important; grid-row: auto !important; }
 }
+/* Missing link drill */
+.ml-card { display: grid; gap: 12px; }
+.ml-card .chain li { background: var(--card); box-shadow: none; }
+.chain li.ml-gap { background: var(--marker); border: 2px dashed var(--coral); }
+.chain li.ml-gap.ok { background: var(--mint); border-style: solid; border-color: var(--teal); }
+.chain li.ml-gap.no { background: var(--peach); border-style: solid; }
+.chain li.ml-gap > span:only-child:empty::before { content: "?"; font: 700 1.4rem/1 var(--display); color: var(--coral); text-align: center; display: block; }
+#ml-opts button { flex: 1 1 220px; }
 </style>
 </head>
 <body>
@@ -2568,6 +2576,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="row"><button type="button" id="who-show">Reveal</button><button type="button" id="who-next">Next clue</button><span class="small" id="who-count"></span></div>
 </section>
 
+<section class="sketch" id="k-link" style="scroll-margin-top:64px">
+  <h3>Missing link</h3>
+  <p class="small">A why-chain from the floors with one step missing. Work out what must have happened in between, pick it, then read the whole chain.</p>
+  <div class="card sky ml-card"><b class="t" id="ml-q"></b><ol class="chain" id="ml-chain"></ol></div>
+  <div class="qq"><div class="opts" id="ml-opts" role="group" aria-label="Choose the missing step"></div><div class="fb" id="ml-fb" aria-live="polite"></div></div>
+  <div class="row"><button type="button" id="ml-next">Next chain</button><a href="#" class="small" id="ml-go">Go to this chapter</a><span class="score" id="ml-score"></span></div>
+</section>
+
 <section class="sketch" id="k-plan" style="scroll-margin-top:64px">
   <h3>A two-week plan</h3>
   <div class="scroll-x"><table class="t">
@@ -3510,6 +3526,67 @@ const H = (() => {
       li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rev(); } });
     });
   });
+})();
+</script>
+<script>
+(() => {
+  /* ---------- Missing link: one step of a why-chain is hidden; pick it from four ---------- */
+  const q = H.$("#ml-q");
+  if (!q) return;
+  const chains = H.$$(".view:not(#kit) ol.chain[data-q]").map(ol => ({
+    q: ol.dataset.q,
+    steps: H.$$("li > span", ol).map(sp => sp.innerHTML),
+    view: ol.closest(".view").id,
+    ch: ol.closest(".chapter")
+  })).filter(c => c.steps.length >= 3);
+  if (!chains.length) { H.$("#k-link").hidden = true; return; }
+  const list = H.$("#ml-chain"), opts = H.$("#ml-opts"), fb = H.$("#ml-fb"), score = H.$("#ml-score"), go = H.$("#ml-go");
+  const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let order = [], cur = null, right = 0, done = 0;
+  function next() {
+    if (!order.length) order = shuffle(chains.slice());
+    cur = order.pop();
+    const gap = 1 + Math.floor(Math.random() * (cur.steps.length - 1));
+    q.textContent = cur.q;
+    list.textContent = "";
+    let gapLi = null;
+    cur.steps.forEach((st, i) => {
+      const li = document.createElement("li"), sp = document.createElement("span");
+      if (i === gap) { li.className = "ml-gap"; gapLi = li; } else sp.innerHTML = st;
+      li.appendChild(sp); list.appendChild(li);
+    });
+    /* Three wrong answers: steps from other chains, preferring the same position */
+    const answer = cur.steps[gap];
+    const pool = shuffle(chains.filter(c => c !== cur).flatMap(c => c.steps.map((st, i) => ({ st, near: Math.abs(i - gap) }))))
+      .sort((a, b) => a.near - b.near).map(x => x.st);
+    const wrong = [];
+    for (const st of pool) { if (wrong.length === 3) break; if (plain(st) !== plain(answer) && !wrong.some(w => plain(w) === plain(st))) wrong.push(st); }
+    opts.textContent = ""; fb.textContent = "";
+    shuffle([answer, ...wrong]).forEach(st => {
+      const b = document.createElement("button");
+      b.type = "button"; b.innerHTML = st; b.dataset.ans = st === answer ? "1" : "";
+      b.addEventListener("click", () => {
+        const ok = st === answer;
+        H.$$("button", opts).forEach(x => { x.disabled = true; if (x.dataset.ans) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        H.$("span", gapLi).innerHTML = answer;
+        gapLi.classList.add(ok ? "ok" : "no");
+        done++; if (ok) right++;
+        fb.textContent = ok ? "Right. Read the whole chain through once more." : "Not quite. The missing step is filled in above: read the chain through.";
+        score.textContent = `${right} of ${done}`;
+      });
+      opts.appendChild(b);
+    });
+  }
+  go.addEventListener("click", e => {
+    e.preventDefault();
+    const t = cur.ch || H.$("#" + cur.view);
+    const to = () => requestAnimationFrame(() => t.scrollIntoView({ block: "start" }));
+    if (location.hash === "#" + cur.view) to(); else { window.addEventListener("hashchange", to, { once: true }); location.hash = cur.view; }
+  });
+  H.$("#ml-next").addEventListener("click", next);
+  next();
 })();
 </script>
 <script>
