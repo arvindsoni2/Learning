@@ -74,6 +74,30 @@ textarea, input[type=text], select { font: 1rem var(--body); padding: 8px 10px; 
 .topbar .in { max-width: 980px; margin: 0 auto; padding: 8px 18px; display: flex; gap: 10px; align-items: center; }
 .topbar .brand { font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .topbar select { width: auto; min-width: 0; flex: 1; max-width: 360px; margin-left: auto; padding: 4px 8px; font-size: .9rem; }
+/* Floor stories */
+.story { display: grid; gap: 10px; background: var(--card); }
+.story-k { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); font-weight: 700; }
+.story-head { display: grid; gap: 4px; }
+.story-body { display: grid; gap: 10px; max-width: 70ch; }
+.story-body h4 { font-family: var(--display); font-size: 1.2rem; margin: 8px 0 0; }
+.story-body p { margin: 0; line-height: 1.65; }
+.story-body b { background: linear-gradient(transparent 70%, rgba(255, 230, 109, .6) 70%); }
+.story-fig { margin: 6px 0; justify-self: center; width: min(100%, 560px); background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 8px 8px 6px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-.6deg); }
+.story-fig:nth-of-type(even) { transform: rotate(.6deg); }
+.story-fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; background: var(--grid); }
+.story-fig.tall { width: min(100%, 300px); }
+.story-fig.tall img { aspect-ratio: auto; object-fit: contain; }
+.story-fig figcaption { font-size: .86rem; line-height: 1.4; margin-top: 6px; }
+.story-fig .credit { display: block; font-size: .72rem; color: var(--ink-soft); margin-top: 2px; }
+.story-fig .credit a { color: inherit; }
+.story-qs { display: grid; gap: 6px; }
+.story-qs details { border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; background: var(--paper); }
+.story-qs summary { cursor: pointer; font-weight: 600; }
+.story-qs details p { margin: 6px 0 2px; background: var(--mint); border-radius: 6px; padding: 4px 8px; }
+.story.collapsed .story-body { max-height: 340px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.story:not(.collapsed) .story-more { display: none; }
+.story-more { justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .story-fig, .story-fig:nth-of-type(even) { transform: none; } }
 /* Search */
 .search-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; flex: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -992,8 +1016,69 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="eyebrow">Floor 4 · History</div>
   <h2>Tudors and Stuarts</h2>
   <p>1485 to 1689: a king with six wives, a church that switched faith with every monarch, a queen who beat the Armada, a civil war that killed a king, and a bloodless revolution that put Parliament in charge.</p>
-  <div class="chips"><button type="button" class="chip" data-goto="c4-1">4.1 Henry VII and Henry VIII</button><button type="button" class="chip" data-goto="c4-2">4.2 The religious see-saw</button><button type="button" class="chip" data-goto="c4-3">4.3 Elizabeth I and Mary, Queen of Scots</button><button type="button" class="chip" data-goto="c4-4">4.4 Shakespeare's age</button><button type="button" class="chip" data-goto="c4-5">4.5 James I and the Civil War</button><button type="button" class="chip" data-goto="c4-6">4.6 The Restoration</button><button type="button" class="chip" data-goto="c4-7">4.7 The Glorious Revolution</button></div>
+  <div class="chips"><button type="button" class="chip" data-goto="f4-story">Story: the ferryman</button><button type="button" class="chip" data-goto="c4-1">4.1 Henry VII and Henry VIII</button><button type="button" class="chip" data-goto="c4-2">4.2 The religious see-saw</button><button type="button" class="chip" data-goto="c4-3">4.3 Elizabeth I and Mary, Queen of Scots</button><button type="button" class="chip" data-goto="c4-4">4.4 Shakespeare's age</button><button type="button" class="chip" data-goto="c4-5">4.5 James I and the Civil War</button><button type="button" class="chip" data-goto="c4-6">4.6 The Restoration</button><button type="button" class="chip" data-goto="c4-7">4.7 The Glorious Revolution</button></div>
 </header>
+
+<section class="sketch story collapsed" id="f4-story" style="scroll-margin-top:64px">
+  <div class="story-head">
+    <span class="story-k">Story · 3-minute read</span>
+    <h3>The ferryman who saw it all</h3>
+    <p class="small">Old Tom is made up. <b>Everything in bold is a real fact from this floor</b>, so read it as a warm-up before the chapters, then check yourself at the end.</p>
+  </div>
+  <div class="story-body">
+    <h4>1. The king who wanted a son</h4>
+    <p>Old Tom has rowed a ferry across the Thames for longer than anyone can remember: nearly two hundred years, if you believe him. His first story is always about <b>Henry VIII</b>.</p>
+    <p>"He <b>married six times</b>," Tom says, pulling on the oars. "His first wife, <b>Catherine of Aragon</b>, gave him <b>no son</b>, so he wanted a divorce. <b>The Pope refused.</b> So Henry <b>broke away from the Church of Rome</b> and <b>set up the Church of England, with the king at its head</b>."</p>
+    <p>He nods towards the grey walls on the north bank. "His second wife, <b>Anne Boleyn</b>, mother of <b>Elizabeth</b>, was <b>executed at the Tower of London</b>. <b>Jane Seymour</b> gave him his son <b>Edward</b>, and the last, <b>Catherine Parr</b>, <b>survived him</b>."</p>
+    <figure class="story-fig">
+      <img src="img/f4-tower.jpg" alt="The Tower of London seen from the River Thames, with the White Tower behind the outer walls" width="960" height="640" loading="lazy" decoding="async">
+      <figcaption>The Tower of London from the Thames, where <b>Anne Boleyn was executed</b>. <span class="credit">Picture: <a href="https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg" target="_blank" rel="noopener">Bob Collowân</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, cropped and resized.</span></figcaption>
+    </figure>
+
+    <h4>2. The see-saw</h4>
+    <p>"After Henry, the country's religion went up and down like a see-saw. <b>Edward VI</b> was <b>strongly Protestant</b>. <b>Mary I</b> was <b>Catholic</b>: she <b>persecuted Protestants</b>, and people called her <b>'Bloody Mary'</b>. Then <b>Elizabeth I</b> found <b>a middle way</b> for a <b>Protestant Church of England</b>."</p>
+    <h4>3. The Armada and the Golden Hind</h4>
+    <p>"I carried sailors in Elizabeth's day. In <b>1588</b> they came home cheering: <b>the English had defeated the Spanish Armada</b>, a fleet <b>sent by Spain to conquer England</b>. One captain I'll never forget was <b>Sir Francis Drake</b>. His ship, the <b>Golden Hind</b>, was <b>one of the first to sail right around the world</b>."</p>
+    <p>"Elizabeth <b>never married</b> and <b>had no children</b>. Her cousin <b>Mary, Queen of Scots</b>, a <b>Catholic</b>, <b>fled to England</b>. Elizabeth <b>held her prisoner for 20 years</b>, and in the end she was <b>executed</b>."</p>
+    <figure class="story-fig">
+      <img src="img/f4-hind.jpg" alt="A full-size replica of the Golden Hind, a small wooden sailing ship, moored on the Thames by the Tower of London" width="840" height="560" loading="lazy" decoding="async">
+      <figcaption>A full-size copy of the <b>Golden Hind</b>, <b>Sir Francis Drake</b>'s ship, on the Thames in 1974. <span class="credit">Picture: <a href="https://commons.wikimedia.org/wiki/File:Golden_Hind_replica.jpg" target="_blank" rel="noopener">Murgatroyd49</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, cropped.</span></figcaption>
+    </figure>
+
+    <h4>4. A night at the theatre</h4>
+    <p>"On summer evenings I rowed crowds across to see plays by <b>William Shakespeare</b>, born in <b>Stratford-upon-Avon</b>: <b><i>Hamlet</i></b>, <b><i>Macbeth</i></b>, <b><i>Romeo and Juliet</i></b>. There's <b>a modern copy of his Globe Theatre</b> in <b>London</b> now. Tourists still ask me the way."</p>
+    <figure class="story-fig">
+      <img src="img/f4-globe.jpg" alt="Shakespeare's Globe in London: a round, white timber-framed theatre with a thatched roof" width="960" height="640" loading="lazy" decoding="async">
+      <figcaption><b>Shakespeare's Globe</b>: a modern reconstruction of his theatre in London. <span class="credit">Picture: <a href="https://commons.wikimedia.org/wiki/File:Shakespeare%27s_Globe_Theatre,_London.JPG" target="_blank" rel="noopener">Sourav Niyogi</a>, public domain, cropped and resized.</span></figcaption>
+    </figure>
+
+    <h4>5. A king loses his head</h4>
+    <p>"In <b>1603</b> Elizabeth died, and <b>James VI of Scotland became James I of England</b>. His son <b>Charles I</b> <b>clashed with Parliament</b>, and in <b>1642</b> <b>civil war broke out</b>: <b>Cavaliers</b> for the king, <b>Roundheads</b> for Parliament. <b>Parliament won.</b> In <b>1649</b> <b>Charles I was executed</b>, and England became <b>a republic under Oliver Cromwell</b>."</p>
+    <p>Tom laughs. "His son, <b>Charles II</b>, lost at <b>Worcester</b> and escaped by <b>hiding in an oak tree</b>. In <b>1660</b> <b>Parliament invited him back</b>: <b>the Restoration</b>."</p>
+    <h4>6. Plague, then fire</h4>
+    <p>"Then the bad years. <b>Plague</b> in <b>1665</b>. Then, in <b>1666</b>, <b>the Great Fire</b> destroyed <b>much of the city</b>. I watched it from the water." He points his oar at the great dome. "Afterwards <b>Sir Christopher Wren</b> designed <b>the new St Paul's Cathedral</b>."</p>
+    <figure class="story-fig">
+      <img src="img/f4-stpauls.jpg" alt="St Paul's Cathedral in London, with its great dome, seen across a lawn" width="960" height="640" loading="lazy" decoding="async">
+      <figcaption><b>St Paul's Cathedral</b>, designed by <b>Sir Christopher Wren</b> after the Great Fire. <span class="credit">Picture: <a href="https://commons.wikimedia.org/wiki/File:St_Paul%27s_Cathedral,_London,_England_-_Jan_2010.jpg" target="_blank" rel="noopener">Diliff</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, cropped and resized.</span></figcaption>
+    </figure>
+
+    <h4>7. A revolution without a fight</h4>
+    <p>"<b>Charles II</b> had <b>no legitimate children</b>, so his <b>Catholic brother</b> became <b>James II</b>. In <b>1688</b> <b>Protestant nobles invited William of Orange</b> to take the throne. James <b>fled without a fight in England</b>, so we call it <b>the Glorious Revolution</b>. A year later, in <b>1689</b>, <b>the Bill of Rights</b> <b>limited the king's power</b> for good. Since then, <b>Parliament</b> has been in charge."</p>
+    <p>Tom ties up the boat. "Kings and queens came and went," he says. "But that's the day Parliament won."</p>
+    <figure class="story-fig tall">
+      <img src="img/f4-bill.jpg" alt="The handwritten Bill of Rights of 1689 on a long sheet of parchment" width="304" height="614" loading="lazy" decoding="async">
+      <figcaption><b>The Bill of Rights, 1689</b>, which put limits on the monarch for good. <span class="credit">Picture: <a href="https://commons.wikimedia.org/wiki/File:English_Bill_of_Rights_of_1689.jpg" target="_blank" rel="noopener">The National Archives (UK)</a>, public domain.</span></figcaption>
+    </figure>
+
+    <h4>What did you spot?</h4>
+    <div class="story-qs">
+      <details><summary>Why did Henry VIII break away from the Church of Rome?</summary><p>The Pope refused him a divorce from Catherine of Aragon.</p></details>
+      <details><summary>Which came first, the Great Plague or the Great Fire?</summary><p>The plague (1665), then the fire (1666).</p></details>
+      <details><summary>Why is 1688 called the <i>Glorious</i> Revolution?</summary><p>James II fled without a fight in England.</p></details>
+    </div>
+  </div>
+  <button type="button" class="story-more" aria-expanded="false" aria-controls="f4-story">Read the whole story</button>
+</section>
 
 <article class="chapter" id="c4-1">
   <div class="eyebrow">Chapter 4.1</div>
@@ -4078,6 +4163,15 @@ const H = (() => {
 })();
 </script>
 <script>
+(() => {
+  /* ---------- Floor stories: show the opening, tap to read the rest ---------- */
+  H.$$(".story").forEach(st => {
+    const btn = H.$(".story-more", st);
+    btn.addEventListener("click", () => { st.classList.remove("collapsed"); btn.setAttribute("aria-expanded", "true"); });
+  });
+})();
+</script>
+<script>
 /* ---------- Search: full text of floors 1–10, a keyword list, typo tolerance and dates ---------- */
 (() => {
   /* Keyword list: "Index entry|text to look for|other words people might type". Text ending in * matches as a prefix;
@@ -4341,7 +4435,7 @@ Wren, Sir Christopher|Wren|
           const ch = el.closest(".chapter");
           const summary = !!el.closest(".cheat, .mm");
           const w8 = el.matches("h2, h3") ? 3 : el.matches(BLOCKISH) ? 2 : 1;
-          b = { el, view, ch, parts: [], w: summary ? w8 * .6 : w8 };
+          b = { el, view, ch, parts: [], w: el.closest(".story") ? .4 : summary ? w8 * .6 : w8 };
           byEl.set(el, b); blocks.push(b);
         }
         b.parts.push(txt);
@@ -4525,6 +4619,7 @@ Wren, Sir Christopher|Wren|
     const view = el.closest(".view");
     const reveal = () => requestAnimationFrame(() => {
       let d = el.closest("details"); while (d) { d.open = true; d = d.parentElement.closest("details"); }
+      const st = el.closest(".story.collapsed"); if (st) H.$(".story-more", st).click();
       const box = el.closest("svg") ? el.closest("svg").parentElement : el;
       box.scrollIntoView({ block: "center" });
       box.classList.remove("search-hit"); void box.offsetWidth; box.classList.add("search-hit");
