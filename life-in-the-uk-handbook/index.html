@@ -236,6 +236,17 @@ textarea, input[type=text], select { font: 1rem var(--body); padding: 8px 10px; 
 .strip.anim .panel:nth-child(2) { animation-delay: 1.5s; } .strip.anim .panel:nth-child(3) { animation-delay: 3s; }
 .strip.anim .panel:nth-child(4) { animation-delay: 4.5s; } .strip.anim .panel:nth-child(5) { animation-delay: 6s; }
 .strip.anim .panel:nth-child(6) { animation-delay: 7.5s; }
+/* Why chains: cause and effect, left to right (top to bottom on phones) */
+.chain { list-style: none; margin: 0; padding: 4px 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 30px; }
+.chain li { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 9px 10px; font-size: .9rem; line-height: 1.35; display: grid; align-content: center; max-width: none; }
+.chain li:first-child { background: var(--lilac); }
+.chain li:last-child { background: var(--lemon); box-shadow: 3px 3px 0 var(--ink); }
+.chain li b { color: var(--coral); }
+.chain li + li::before { content: "\2192"; position: absolute; left: -27px; top: 50%; transform: translateY(-50%); width: 24px; text-align: center; font: 700 1.3rem/1 var(--body); color: var(--coral); }
+@media (max-width: 760px) {
+  .chain { grid-auto-flow: row; grid-auto-columns: auto; gap: 26px; }
+  .chain li + li::before { content: "\2193"; left: 50%; top: -25px; transform: translateX(-50%); }
+}
 @keyframes glow { 0%, 14% { background: var(--marker); transform: translateY(-3px); } 18%, 100% { background: var(--card); transform: none; } }
 
 /* Tokens etc (chapter 2.1) */
@@ -661,6 +672,13 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>The Vikings</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>Vikings from Denmark and Norway first raided in AD 789, then settled. In England, King Alfred the Great united the Anglo-Saxon kingdoms and defeated them. In the north, the Viking threat pushed people to unite under Kenneth MacAlpin, and the name Scotland came into use.</p></div>
+  <div class="tag">Why chain: why did Scotland get its name?</div>
+  <ol class="chain" data-q="Why did Scotland get its name?" aria-label="Why chain: Why did Scotland get its name?">
+    <li><span>Vikings raid from <b>789</b></span></li>
+    <li><span>The threat pushes people in the north together</span></li>
+    <li><span>They unite under Kenneth MacAlpin</span></li>
+    <li><span>The name Scotland comes into use</span></li>
+  </ol>
   <div class="tag">Picture it: what the Vikings changed</div>
   <div class="ba">
     <div class="before"><b class="lbl">England</b><span>Alfred the Great defeats the Vikings. Many Vikings stay in the east and north, an area called the <b>Danelaw</b>. Many place names there are Scandinavian in origin.</span><span>For a short period England had Danish kings. The first was <b>Cnut</b> (also called Canute).</span></div>
@@ -762,6 +780,13 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>Magna Carta and Parliament</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>In 1215 King John's noblemen forced him to agree to Magna Carta, the Great Charter. It established that even the king was subject to the law. Parliament grew out of the king's council, and judges began building the common law.</p></div>
+  <div class="tag">Why chain: why must even the king obey the law?</div>
+  <ol class="chain" data-q="Why must even the king obey the law?" aria-label="Why chain: Why must even the king obey the law?">
+    <li><span><b>1215</b>: King John's noblemen force him to agree to Magna Carta</span></li>
+    <li><span>His power to tax or make laws without consulting them is limited</span></li>
+    <li><span>Even the king is subject to the law</span></li>
+    <li><span>Parliament grows out of the king's council</span></li>
+  </ol>
   <div class="tag">Picture it: from the king alone to king plus Parliament</div>
   <div class="sketch fig"><svg viewBox="0 0 560 230" role="img" aria-label="Magna Carta limits the king; Parliament with Lords and Commons">
     <rect x="200" y="10" width="160" height="50" rx="10" fill="#fff3b0" stroke="#1d2b53" stroke-width="2.5"/><text x="280" y="42" text-anchor="middle" font-size="20">The king</text>
@@ -786,6 +811,13 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>A distinct identity</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>After 1066 the nobles spoke Norman French and the peasants Anglo-Saxon. The two merged into one English language. By 1400 English was used in official documents and at the royal court, and writers like Chaucer showed what it could do.</p></div>
+  <div class="tag">Why chain: why does English mix French and Anglo-Saxon words?</div>
+  <ol class="chain" data-q="Why does English mix French and Anglo-Saxon words?" aria-label="Why chain: Why does English mix French and Anglo-Saxon words?">
+    <li><span><b>1066</b>: the Normans conquer England</span></li>
+    <li><span>Nobles speak Norman French; peasants speak Anglo-Saxon</span></li>
+    <li><span>The two languages merge into one English</span></li>
+    <li><span>By <b>1400</b> English is used at court and in official documents</span></li>
+  </ol>
   <div class="tag">Picture it: two languages become one</div>
   <div class="sketch fig"><svg viewBox="0 0 560 150" role="img" aria-label="Norman French and Anglo-Saxon merging into English">
     <rect x="10" y="14" width="190" height="46" rx="10" fill="#dbe7ff" stroke="#1d2b53" stroke-width="2"/><text x="105" y="43" text-anchor="middle" font-size="17">Norman French (rulers)</text>
@@ -813,6 +845,13 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>The Wars of the Roses</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>From 1455 two families fought for the English throne: the House of Lancaster (red rose) and the House of York (white rose). It ended in 1485 at the Battle of Bosworth Field. Henry Tudor won, married Elizabeth of York, and the red-and-white Tudor rose was born.</p></div>
+  <div class="tag">Why chain: where did the Tudor rose come from?</div>
+  <ol class="chain" data-q="Where did the Tudor rose come from?" aria-label="Why chain: Where did the Tudor rose come from?">
+    <li><span>From <b>1455</b> Lancaster (red rose) and York (white rose) fight for the throne</span></li>
+    <li><span><b>1485</b>: Henry Tudor of Lancaster wins at Bosworth Field</span></li>
+    <li><span>He marries Elizabeth of York</span></li>
+    <li><span>The red-and-white Tudor rose joins the two houses</span></li>
+  </ol>
   <div class="tag">Picture it: two roses become one</div>
   <div class="sketch stepper">
     <svg class="fig" viewBox="0 0 560 200" role="img" aria-label="Red rose of Lancaster and white rose of York merging into the Tudor rose">
@@ -862,6 +901,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>Henry VII and Henry VIII</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>Henry VII strengthened central government and cut the nobles' power. His son Henry VIII married six times and, when the Pope refused him a divorce, broke away from the Church of Rome and set up the Church of England with the king at its head.</p></div>
+  <div class="tag">Why chain: why did Henry VIII set up the Church of England?</div>
+  <ol class="chain" data-q="Why did Henry VIII set up the Church of England?" aria-label="Why chain: Why did Henry VIII set up the Church of England?">
+    <li><span>Catherine of Aragon gives Henry no son</span></li>
+    <li><span>He wants a divorce</span></li>
+    <li><span>The Pope refuses</span></li>
+    <li><span>Henry breaks away from the Church of Rome</span></li>
+    <li><span>He sets up the Church of England, with the king at its head</span></li>
+  </ol>
   <div class="tag">Picture it: six wives, one rhyme</div>
   <p class="note">Divorced, beheaded, died · divorced, beheaded, survived</p>
   <div class="mnem">
@@ -945,6 +992,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>James I and the Civil War</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>In 1603 James VI of Scotland also became James I of England. His son Charles I clashed with Parliament, and civil war broke out in 1642. Parliament won, Charles was executed in 1649, and England became a republic under Oliver Cromwell.</p></div>
+  <div class="tag">Why chain: how did England become a republic?</div>
+  <ol class="chain" data-q="How did England become a republic?" aria-label="Why chain: How did England become a republic?">
+    <li><span>Charles I clashes with Parliament</span></li>
+    <li><span><b>1642</b>: civil war breaks out</span></li>
+    <li><span>Parliament wins</span></li>
+    <li><span><b>1649</b>: Charles I is executed</span></li>
+    <li><span>England becomes a republic under Oliver Cromwell</span></li>
+  </ol>
   <div class="tag">Picture it: step through the Civil War</div>
   <div class="sketch stepper">
     <svg class="fig" viewBox="0 0 560 190" role="img" aria-label="Timeline from 1603 to 1660">
@@ -1001,6 +1056,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>The Glorious Revolution</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>Charles II had no legitimate children, so his Catholic brother became James II. In 1688 Protestant nobles invited William of Orange to take the throne. James fled without a fight in England, so it's called the Glorious Revolution. The Bill of Rights (1689) then put limits on the monarch for good.</p></div>
+  <div class="tag">Why chain: why does Parliament limit the monarch?</div>
+  <ol class="chain" data-q="Why does Parliament limit the monarch?" aria-label="Why chain: Why does Parliament limit the monarch?">
+    <li><span>Charles II has no legitimate children</span></li>
+    <li><span>His Catholic brother becomes James II</span></li>
+    <li><span><b>1688</b>: Protestant nobles invite William of Orange</span></li>
+    <li><span>James flees: the Glorious Revolution</span></li>
+    <li><span><b>1689</b>: the Bill of Rights limits the monarch for good</span></li>
+  </ol>
   <div class="tag">Picture it: power moves to Parliament</div>
   <div class="sketch fig"><svg viewBox="0 0 560 160" role="img" aria-label="Balance tipping from monarch towards Parliament">
     <path d="M280 140 L260 160 H300 Z" fill="#1d2b53"/>
@@ -1053,6 +1116,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>Union and the first Prime Minister</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>The Act of Union of 1707 created the Kingdom of Great Britain. Scotland lost its own Parliament but kept its own legal and education systems and its Presbyterian church. A German king who spoke little English came next, and his leading minister, Sir Robert Walpole, became the first Prime Minister.</p></div>
+  <div class="tag">Why chain: why does Britain have a Prime Minister?</div>
+  <ol class="chain" data-q="Why does Britain have a Prime Minister?" aria-label="Why chain: Why does Britain have a Prime Minister?">
+    <li><span><b>1714</b>: Queen Anne dies with no surviving children</span></li>
+    <li><span>Parliament chooses a Protestant German relative, George I</span></li>
+    <li><span>He speaks little English, so he relies on his ministers</span></li>
+    <li><span>The leading minister becomes known as the Prime Minister</span></li>
+    <li><span>The first is Sir Robert Walpole, <b>1721–1742</b></span></li>
+  </ol>
   <div class="tag">Picture it: the growing union</div>
   <div class="sketch fig"><svg viewBox="0 0 560 150" role="img" aria-label="Wales joins England in the 1500s, Scotland in 1707, Ireland in 1801">
     <g stroke="#1d2b53" stroke-width="2"><rect x="10" y="40" width="120" height="60" rx="10" fill="#ffe3dc"/><rect x="150" y="40" width="120" height="60" rx="10" fill="#e9e1f8"/><rect x="290" y="40" width="120" height="60" rx="10" fill="#dbe7ff"/><rect x="430" y="40" width="120" height="60" rx="10" fill="#d6f3ee"/></g>
@@ -1119,6 +1190,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>Slavery and abolition</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>British ships carried millions of enslaved Africans to the Americas and the Caribbean. Opposition grew, led by Quakers and by William Wilberforce. Trading slaves in British ships was banned in 1807, and slavery itself was abolished throughout the British Empire in 1833.</p></div>
+  <div class="tag">Why chain: how did slavery end in the British Empire?</div>
+  <ol class="chain" data-q="How did slavery end in the British Empire?" aria-label="Why chain: How did slavery end in the British Empire?">
+    <li><span>Quakers set up the first anti-slavery groups</span></li>
+    <li><span>William Wilberforce MP leads the change in the law</span></li>
+    <li><span><b>1807</b>: trading slaves in British ships is banned</span></li>
+    <li><span><b>1833</b>: slavery is abolished across the Empire</span></li>
+    <li><span>About 2 million Indian and Chinese workers are brought in to replace freed slaves</span></li>
+  </ol>
   <div class="tag">Picture it: two dates, two different things</div>
   <div class="sketch fig"><svg viewBox="0 0 560 140" role="img" aria-label="1807 ends the slave trade; 1833 ends slavery">
     <path d="M30 70 H530" stroke="#1d2b53" stroke-width="3"/>
@@ -1144,6 +1223,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>American independence, wars with France and the Union Flag</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>Britain lost 13 American colonies, which declared independence in 1776. It then fought France: Nelson won at Trafalgar in 1805 and Wellington beat Napoleon at Waterloo in 1815. In 1801 Ireland joined the union, and the Union Flag took its present form.</p></div>
+  <div class="tag">Why chain: why isn't Wales on the Union Flag?</div>
+  <ol class="chain" data-q="Why isn't Wales on the Union Flag?" aria-label="Why chain: Why isn't Wales on the Union Flag?">
+    <li><span>Under Henry VIII, Wales is united with England</span></li>
+    <li><span>So Wales gets no cross of its own</span></li>
+    <li><span>The crosses of St George (England) and St Andrew (Scotland) are combined</span></li>
+    <li><span><b>1801</b>: Ireland joins the union</span></li>
+    <li><span>St Patrick's cross is added: the flag in its present form</span></li>
+  </ol>
   <div class="cards">
     <div class="card sky"><b class="t">1776</b>13 American colonies declared independence. Britain recognised it in 1783.</div>
     <div class="card"><b class="t">Trafalgar, 1805</b>Admiral Nelson's fleet beat the French and Spanish. Nelson was killed. Nelson's Column stands in Trafalgar Square; his ship HMS Victory is in Portsmouth.</div>
@@ -1195,6 +1282,15 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>Votes for more people</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>In 1800 very few people could vote. Reform Acts widened the vote to more men. Married women won the right to keep their own property, and the suffragettes campaigned until women got the vote: at 30 in 1918, and at 21, the same as men, in 1928.</p></div>
+  <div class="tag">Why chain: how did more people win the vote?</div>
+  <ol class="chain" data-q="How did more people win the vote?" aria-label="Why chain: How did more people win the vote?">
+    <li><span>In <b>1800</b> very few people can vote</span></li>
+    <li><span><b>1832</b> Reform Act: more voters, but they must own property</span></li>
+    <li><span>Chartists campaign; the <b>1867</b> Act gives many working men in towns the vote</span></li>
+    <li><span>Suffragettes campaign for women</span></li>
+    <li><span><b>1918</b>: women over 30 can vote</span></li>
+    <li><span><b>1928</b>: women vote at 21, the same as men</span></li>
+  </ol>
   <div class="tag">Picture it: who could vote</div>
   <div class="sketch fig"><svg viewBox="0 0 560 210" role="img" aria-label="Timeline of reforms 1832 to 1928">
     <path d="M30 100 H530" stroke="#1d2b53" stroke-width="3"/>
@@ -1330,6 +1426,13 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>The welfare state</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>The 1945 Labour government under Clement Attlee built the welfare state on a plan by William Beveridge. Aneurin (Nye) Bevan created the NHS in 1948. Free secondary education had already come with R A Butler's 1944 Education Act. Abroad, the empire began to become independent.</p></div>
+  <div class="tag">Why chain: where did the welfare state come from?</div>
+  <ol class="chain" data-q="Where did the welfare state come from?" aria-label="Why chain: Where did the welfare state come from?">
+    <li><span><b>1942</b>: Beveridge's report sets out a plan</span></li>
+    <li><span><b>1945</b>: Attlee's Labour government is elected</span></li>
+    <li><span>It builds the welfare state on Beveridge's plan</span></li>
+    <li><span><b>1948</b>: Bevan creates the NHS, free at the point of use</span></li>
+  </ol>
   <div class="tag">Picture it: Beveridge's five "giant evils"</div>
   <div class="sketch fig"><svg viewBox="0 0 560 150" role="img" aria-label="Five giant evils: Want, Disease, Ignorance, Squalor, Idleness">
     <g stroke="#1d2b53" stroke-width="2.5"><rect x="10" y="20" width="100" height="80" rx="12" fill="#ffe3dc"/><rect x="120" y="20" width="100" height="80" rx="12" fill="#d6f3ee"/><rect x="230" y="20" width="100" height="80" rx="12" fill="#e9e1f8"/><rect x="340" y="20" width="100" height="80" rx="12" fill="#dbe7ff"/><rect x="450" y="20" width="100" height="80" rx="12" fill="#fff3b0"/></g>
@@ -1355,6 +1458,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>Britain since 1945</h3>
   <div class="dtags"><span class="dt r">Handbook ch. 3</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>Workers from the Commonwealth helped rebuild Britain. The 1960s brought social change and British pop music; the 1970s, strikes and economic trouble. The UK joined the European Economic Community in 1973. Margaret Thatcher reshaped the economy; Tony Blair brought devolution and the Good Friday Agreement; 2010 brought a coalition.</p></div>
+  <div class="tag">Why chain: why did so many people come to Britain after 1945?</div>
+  <ol class="chain" data-q="Why did so many people come to Britain after 1945?" aria-label="Why chain: Why did so many people come to Britain after 1945?">
+    <li><span>Britain has to rebuild after the war</span></li>
+    <li><span>It needs more workers</span></li>
+    <li><span>Workers come from Ireland and other parts of Europe</span></li>
+    <li><span>From <b>1948</b>, from the West Indies</span></li>
+    <li><span>In the 1950s, bus companies recruit in the West Indies; textile and engineering firms in India and Pakistan</span></li>
+  </ol>
   <div class="tag">Picture it: post-war Britain in order</div>
   <ul class="tl" id="f6-tl"></ul>
   <div class="cards">
@@ -1818,6 +1929,14 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>The constitution and the monarchy</h3>
   <div class="dtags"><span class="dt c">Handbook ch. 5</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>The UK's constitution isn't written in a single document, so it's called "unwritten". It's built from laws, conventions and court rulings. The UK is a constitutional monarchy: the monarch is head of state but stays politically neutral, and elected politicians make the decisions.</p></div>
+  <div class="tag">Why chain: why does the monarch reign but not rule?</div>
+  <ol class="chain" data-q="Why does the monarch reign but not rule?" aria-label="Why chain: Why does the monarch reign but not rule?">
+    <li><span><b>1215</b> (Floor 3): Magna Carta puts the king under the law</span></li>
+    <li><span>Parliament grows out of the king's council</span></li>
+    <li><span><b>1649</b> (Floor 4): Charles I loses a war with Parliament and is executed</span></li>
+    <li><span><b>1689</b> (Floor 4): the Bill of Rights limits the monarch for good</span></li>
+    <li><span>Today: a constitutional monarchy where elected politicians decide</span></li>
+  </ol>
   <div class="tag">Picture it: what the monarch does</div>
   <div class="cards">
     <div class="card lemon"><b class="t">Opens Parliament</b>Opens each new parliamentary session with a speech setting out the government's plans for the year (written by the government).</div>
