@@ -99,6 +99,21 @@ textarea, input[type=text], select { font: 1rem var(--body); padding: 8px 10px; 
 .search-snip { font-size: .86rem; line-height: 1.4; color: var(--ink-soft); }
 .search-snip mark, ::highlight(search-hit) { background: var(--marker); color: inherit; }
 .search-more { margin-top: 6px; font-size: .84rem; padding: 3px 10px; }
+/* A–Z index */
+.az-letters { display: flex; flex-wrap: wrap; gap: 4px; position: sticky; top: 52px; z-index: 2; background: var(--card); padding: 6px 0; }
+.az-letters button { min-width: 34px; padding: 4px 0; font-family: var(--display); font-size: 1rem; box-shadow: 1px 1px 0 var(--ink); }
+.az-letters button:disabled { opacity: .3; cursor: default; box-shadow: none; }
+.az-list { display: grid; gap: 14px; }
+.az-group { scroll-margin-top: 120px; }
+.az-group > h4 { font-family: var(--display); font-size: 1.6rem; color: var(--coral); border-bottom: 2px solid var(--ink); margin: 0 0 6px; }
+.az-group dl { margin: 0; display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 6px 14px; align-items: baseline; }
+.az-group dt { font-weight: 700; }
+.az-group dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.az-group dd a { font-size: .84rem; padding: 1px 8px; border: 1.5px solid var(--ink-soft); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--paper); }
+.az-group dd a:hover, .az-group dd a:focus-visible { background: var(--marker); }
+.az-more { font-size: .78rem; padding: 1px 8px; box-shadow: none; }
+.az-group dd a b { font-family: var(--mono); font-size: .78rem; margin-right: 4px; color: var(--violet); }
+@media (max-width: 640px) { .az-group dl { grid-template-columns: 1fr; gap: 2px; } .az-group dd { margin-bottom: 8px; } .az-letters { top: 50px; } }
 .search-hit { animation: searchflash 2.6s ease-out; }
 @keyframes searchflash { 0%, 35% { box-shadow: 0 0 0 6px var(--marker); background-color: var(--marker); } 100% { box-shadow: 0 0 0 6px transparent; } }
 @media (max-width: 560px) { .topbar .in { gap: 6px; padding: 8px 12px; } .topbar .brand { font-size: 1rem; } .search-btn span { display: none; } .search-btn { padding: 5px 9px; } .search-dlg { margin-top: 10px; max-height: calc(100vh - 20px); } }
@@ -476,7 +491,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     <a class="floor" href="#f2" style="--zone:#6c4ab6"><span class="num">2</span><span class="name">Early Britain<small>Stone, Bronze and Iron Ages · The Romans · Anglo-Saxons · Vikings · The Norman Conquest</small></span><span class="go" aria-hidden="true">›</span></a>
     <a class="floor" href="#f1" style="--zone:#1b998b"><span class="num">1</span><span class="name">The test, values and the UK<small>How the test works · Values and principles · Becoming a citizen · What is the UK?</small></span><span class="go" aria-hidden="true">›</span></a>
     <div class="ground"></div>
-    <a class="basement" href="#kit"><span class="num">B</span><span class="name">Revision kit<small>Mind maps of the whole book and the four nations · Master timeline with hide-the-dates mode · Numbers to know · Memory tricks · Commonly confused pairs · Two-week plan · Test-day checklist</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="basement" href="#kit"><span class="num">B</span><span class="name">Revision kit<small>A–Z index · Mind maps of the whole book and the four nations · Master timeline with hide-the-dates mode · Numbers to know · Memory tricks · Commonly confused pairs · Two-week plan · Test-day checklist</small></span><span class="go" aria-hidden="true">›</span></a>
   </nav>
 </section>
 <section class="sketch">
@@ -2472,7 +2487,7 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <div class="eyebrow">Basement · revision</div>
   <h2>Revision kit</h2>
   <p>Everything that's easy to forget, in one place: the whole book and the four nations as mind maps, every date on a single timeline you can test yourself on, the numbers to know, the pairs people mix up, a "who am I?" drill, a two-week plan and a test-day checklist.</p>
-  <div class="chips"><button type="button" class="chip" data-goto="k-map">Mind map: whole book</button><button type="button" class="chip" data-goto="k-tl">Master timeline</button><button type="button" class="chip" data-goto="k-num">Numbers to know</button><button type="button" class="chip" data-goto="k-tricks">Memory tricks</button><button type="button" class="chip" data-goto="k-pairs">Confused pairs</button><button type="button" class="chip" data-goto="k-nations">Four nations map</button><button type="button" class="chip" data-goto="k-who">Who am I?</button><button type="button" class="chip" data-goto="k-plan">Two-week plan</button><button type="button" class="chip" data-goto="k-day">Test day</button></div>
+  <div class="chips"><button type="button" class="chip" data-goto="k-map">Mind map: whole book</button><button type="button" class="chip" data-goto="k-az">A–Z index</button><button type="button" class="chip" data-goto="k-tl">Master timeline</button><button type="button" class="chip" data-goto="k-num">Numbers to know</button><button type="button" class="chip" data-goto="k-tricks">Memory tricks</button><button type="button" class="chip" data-goto="k-pairs">Confused pairs</button><button type="button" class="chip" data-goto="k-nations">Four nations map</button><button type="button" class="chip" data-goto="k-who">Who am I?</button><button type="button" class="chip" data-goto="k-plan">Two-week plan</button><button type="button" class="chip" data-goto="k-day">Test day</button></div>
 </header>
 
 <section class="sketch mm" id="k-map" style="scroll-margin-top:64px">
@@ -2537,6 +2552,13 @@ footer { font-size: .85rem; color: var(--ink-soft); }
     </ul></div>
   </div>
   <span class="small mm-score" aria-live="polite"></span>
+</section>
+
+<section class="sketch" id="k-az" style="scroll-margin-top:64px">
+  <h3>A–Z index</h3>
+  <p class="small">The people, places, events and laws in the book, with every chapter that covers them. Tap a letter to jump down the list, then a chapter to go straight to it. To look up anything else, use Search in the top bar.</p>
+  <nav class="az-letters" aria-label="Index letters"></nav>
+  <div class="az-list"></div>
 </section>
 
 <section class="sketch" id="k-tl" style="scroll-margin-top:64px">
@@ -4621,6 +4643,70 @@ Wren, Sir Christopher|Wren|
   });
 
   window.HBSearch = { terms: TERMS, locate, where, go, build, termWords };
+})();
+</script>
+<script>
+/* ---------- A–Z index: the search keyword list, with every chapter that mentions each entry ---------- */
+(() => {
+  const box = H.$("#k-az");
+  if (!box || !window.HBSearch) return;
+  const S = window.HBSearch, nav = H.$(".az-letters", box), list = H.$(".az-list", box);
+  const sortKey = t => t.replace(/^(The|A|An)\s+/i, "").toLowerCase();
+  const chapterNo = b => { const e = b.ch && b.ch.querySelector(".eyebrow"); return e ? e.textContent.replace(/^Chapter\s*/, "").trim() : ""; };
+  const order = b => { const n = chapterNo(b).split(".").map(Number); return n.length === 2 ? n[0] * 100 + n[1] : +b.view.id.slice(1) * 100 + 99; };
+  const groups = new Map();
+  S.terms.slice().sort((a, b) => sortKey(a.t).localeCompare(sortKey(b.t))).forEach(T => {
+    const blocks = S.locate(T.q);
+    if (!blocks.length) return;
+    /* One link per chapter; summaries (cheat cards, mind maps, floor pages) only if no chapter mentions it */
+    const seen = new Map();
+    blocks.forEach(b => { const k = b.ch ? b.ch.id : "x" + b.view.id + S.where(b); if (!seen.has(k)) seen.set(k, b); });
+    let locs = [...seen.values()];
+    if (locs.some(b => b.ch)) locs = locs.filter(b => b.ch);
+    locs.sort((a, b) => order(a) - order(b));
+    const letter = sortKey(T.t)[0].toUpperCase();
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push({ T, locs });
+  });
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(L => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = L;
+    if (!groups.has(L)) { btn.disabled = true; btn.setAttribute("aria-label", `${L}: no entries`); }
+    else btn.addEventListener("click", () => H.$("#az-" + L).scrollIntoView({ block: "start" }));
+    nav.appendChild(btn);
+  });
+  groups.forEach((items, L) => {
+    const g = document.createElement("section");
+    g.className = "az-group"; g.id = "az-" + L;
+    g.innerHTML = `<h4>${L}</h4>`;
+    const dl = document.createElement("dl");
+    items.forEach(({ T, locs }) => {
+      const dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = T.t;
+      const words = S.termWords(T.q);
+      const MAX = 6;
+      locs.forEach((b, i) => {
+        const a = document.createElement("a");
+        if (i >= MAX) a.hidden = true;
+        a.href = "#" + b.view.id;
+        const no = chapterNo(b), name = S.where(b).replace(no, "").trim();
+        a.innerHTML = no ? `<b>${no}</b>` : `<b>F${b.view.id.slice(1)}</b>`;
+        a.appendChild(document.createTextNode(name));
+        a.addEventListener("click", e => { e.preventDefault(); S.go(b.el, T.q.includes("*") ? [...b.toks].filter(t => words.some(w => t.startsWith(w))) : words); });
+        dd.appendChild(a);
+      });
+      if (locs.length > MAX) {
+        const more = document.createElement("button");
+        more.type = "button"; more.className = "az-more";
+        more.textContent = `+${locs.length - MAX} more`;
+        more.addEventListener("click", () => { H.$$("a[hidden]", dd).forEach(x => { x.hidden = false; }); more.remove(); });
+        dd.appendChild(more);
+      }
+      dl.append(dt, dd);
+    });
+    g.appendChild(dl);
+    list.appendChild(g);
+  });
 })();
 </script>
 </body>
