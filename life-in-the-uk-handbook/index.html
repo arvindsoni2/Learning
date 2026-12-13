@@ -340,6 +340,10 @@ svg .mono { font-family: var(--mono); }
 table.t { border-collapse: collapse; width: 100%; font-size: .92rem; }
 table.t th, table.t td { border-bottom: 1px dashed var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 table.t th { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+table.courts tr.grp td { background: var(--paper-2, rgba(0,0,0,.04)); padding-top: 10px; }
+table.courts td:first-child { font-weight: 600; }
+table.courts tr.grp td:first-child { font-weight: 400; }
+@media (max-width: 520px) { table.courts { font-size: .8rem; } table.courts th, table.courts td { padding: 5px 4px; } table.courts th { font-size: .62rem; letter-spacing: .02em; } }
 
 
 /* Exam tags and signals */
@@ -2654,6 +2658,20 @@ footer { font-size: .85rem; color: var(--ink-soft); }
   <h3>The courts</h3>
   <div class="dtags"><span class="dt c">Handbook ch. 5</span></div>
   <div class="sketch bigidea"><div class="q" aria-hidden="true">“</div><p>Judges are independent of the government. Minor crimes go to a magistrates' court (a Justice of the Peace Court in Scotland); serious ones to a Crown Court with a jury of 12 (in Scotland, a Sheriff Court or the High Court, with a jury of 15). Young people have their own courts, and small civil claims have a simple procedure.</p></div>
+  <div class="tag">Picture it: which court hears which case</div>
+  <div class="scroll-x"><table class="t courts">
+    <tr><th>Type of case</th><th>England and Wales</th><th>Scotland</th><th>Northern Ireland</th></tr>
+    <tr class="grp"><td colspan="4"><b>Criminal</b>: someone is accused of breaking the law</td></tr>
+    <tr><td>Minor crime</td><td>Magistrates' Court</td><td>Justice of the Peace Court</td><td>Magistrates' Court</td></tr>
+    <tr><td>Serious crime</td><td>Crown Court (jury of 12)</td><td>Sheriff Court (with or without a jury of 15)</td><td>Crown Court (jury of 12)</td></tr>
+    <tr><td>Most serious crime, e.g. murder</td><td>Crown Court</td><td>High Court (jury of 15)</td><td>Crown Court</td></tr>
+    <tr><td>Young people aged 10–17</td><td>Youth Court</td><td>Children's Hearings System</td><td>Youth Court</td></tr>
+    <tr class="grp"><td colspan="4"><b>Civil</b>: a dispute between people or organisations</td></tr>
+    <tr><td>Disputes (money, injury, family, contracts, divorce)</td><td>County Court</td><td>Sheriff Court</td><td>County Court</td></tr>
+    <tr><td>Serious civil cases (large claims)</td><td>High Court</td><td>Court of Session (Edinburgh)</td><td>High Court</td></tr>
+    <tr><td>Small claims procedure (handbook limits)</td><td>Under £5,000</td><td>Under £3,000</td><td>Under £3,000</td></tr>
+  </table></div>
+  <p class="small">Magistrates' Court is for <b>m</b>inor crime. <b>C</b>ounty Court is for <b>c</b>ivil disputes, not crime. Scotland is the odd one out: its <b>Sheriff Court</b> hears serious crime and civil disputes.</p>
   <div class="tag">Try it: court finder</div>
   <div class="sketch">
     <div class="row" role="group" aria-label="Nation"><button type="button" data-cn="ew" aria-pressed="true">England and Wales</button><button type="button" data-cn="sc" aria-pressed="false">Scotland</button><button type="button" data-cn="ni" aria-pressed="false">Northern Ireland</button></div>
